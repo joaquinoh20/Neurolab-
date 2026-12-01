@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/datos_csv/:path*", "destination": "/", "permanent": false },
+    { "source": "/datasets_ejemplo/:path*", "destination": "/", "permanent": false }
+  ]
+}

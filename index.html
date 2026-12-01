@@ -1,4 +1,5 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:14px system-ui,sans-serif}</style></head><body><title>NeuroLab Enterprise</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:14px system-ui,sans-serif}</style></head><body>
+<title>NeuroLab Enterprise</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,9 +161,87 @@ canvas{display:block;width:100%}
   .menu{display:inline-flex}
 }
 @media (prefers-reduced-motion:reduce){.nav{transition:none}}
+
+
+/* ===== Diseñador: Entrada y Salida fijas + detalle de capas ===== */
+.li.fixed{background:var(--soft);border-style:solid}
+.li.fixed .lb{display:flex;flex-direction:column;gap:2px}
+.li.fixed .lb small{color:var(--muted);font-size:12px}
+.li .lock{color:var(--muted);display:inline-flex}
+.tag{font:600 10px var(--f-mono);letter-spacing:.08em;color:var(--accent)}
+.tag.out{color:var(--warn)}
+.lh{display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kvrow{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+.struct{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-bottom:12px}
+.struct>div{border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--bg);display:flex;flex-direction:column;min-width:96px}
+.struct>div b{font:700 22px var(--f-head)}
+.struct>div span{font-size:12px;color:var(--muted)}
+.struct>i{align-self:center;color:var(--muted);font-style:normal}
+.struct .tot{margin-left:auto;border-color:var(--accent);background:var(--soft)}
+.lnk{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+table.detail tr.selected td{background:var(--soft)}
+table.detail tr.selected td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+table.detail tr.tot td{border-top:2px solid var(--line)}
+.role{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.role.entrada{color:var(--accent);border-color:var(--accent)}
+.role.salida{color:var(--warn);border-color:var(--warn)}
+svg .nd.sel{stroke:var(--warn);stroke-width:3.5}
+svg .bx.sel{stroke:var(--warn);stroke-width:3.5}
+/* ===== Efectos 3D (se activan con html.fx) y ruta en cascada ===== */
+#bg3d{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bg3d canvas{width:100%;height:100%}
+#root{position:relative;z-index:1}
+.nav .sec{font:600 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#6F86A0;padding:14px 10px 4px}
+.nav button .nl{flex:1;min-width:0}
+.nav button .st{margin-left:auto;font-size:12px;min-width:14px;text-align:right}
+.nav button[data-ph]{padding-left:calc(10px + var(--lv,0)*5px)}
+.nav button[data-s=locked]{opacity:.55}
+.nav button[data-s=done] .st{color:#5BD6A8}
+.nav button[data-s=next] .st{color:#8DB4FF;font-weight:700}
+.cascade{display:flex;gap:10px;align-items:flex-start;list-style:none;margin:0;padding:0 2px 26px;overflow-x:auto;overflow-y:hidden}
+.cascade li{flex:1 0 126px;margin-top:calc(var(--lv,0)*7px)}
+.cascade button{all:unset;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:1px;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;box-shadow:0 3px 0 var(--line);transform:perspective(520px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out,box-shadow .15s}
+.cascade button:hover{box-shadow:0 5px 0 var(--line)}
+.cascade button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cascade .pc{font:500 10px var(--f-mono);color:var(--muted)}
+.cascade b{font:600 13px var(--f-head)}
+.cascade small{font-size:11px;color:var(--muted)}
+.cascade li[data-s=done] button{border-color:var(--ok);box-shadow:0 3px 0 color-mix(in srgb,var(--ok) 55%,transparent)}
+.cascade li[data-s=done] small{color:var(--ok)}
+.cascade li[data-s=next] button{border-color:var(--accent);background:var(--soft);box-shadow:0 3px 0 var(--accent)}
+.cascade li[data-s=next] small{color:var(--accent);font-weight:600}
+.cascade li[data-s=locked] button{border-style:dashed;opacity:.65;box-shadow:none}
+.cascade li.cur button{outline:2px solid var(--accent);outline-offset:1px}
+.cascade.mini{padding-bottom:20px}
+.cascade.mini li{flex:1 0 104px}
+.cascade.mini button{padding:5px 8px}
+.pipemini{margin-bottom:2px}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.checks li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+.checks li span:nth-child(2){flex:1;min-width:0}
+.checks li.ok .ck{color:var(--ok);font-weight:700}
+.checks li.no{border-color:var(--warn)}
+.checks li.no .ck{color:var(--warn);font-weight:700}
+.login3d{max-width:440px;margin:0 auto;padding-top:56px}
+@media (max-width:900px){.cascade li{margin-top:0}}
+html.fx .panel,html.fx .card{background:var(--surface);background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(8px) saturate(1.15);backdrop-filter:blur(8px) saturate(1.15);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent),0 12px 28px -16px rgba(10,30,60,.5),0 2px 5px rgba(10,30,60,.08)}
+html.fx .card,html.fx [data-tilt]:not(button){transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out,box-shadow .2s;will-change:transform}
+html.fx .card b{display:block;transform:translateZ(16px)}
+html.fx .card:hover{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent),0 18px 34px -14px rgba(10,30,60,.55),0 3px 7px rgba(10,30,60,.1)}
+html.fx .btn.primary{box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 55%,#000),0 8px 14px -8px rgba(0,0,0,.55);transition:transform .08s,box-shadow .08s}
+html.fx .btn.primary:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+html.fx .btn:not(.primary):not(.sm):active:not(:disabled){transform:translateY(1px)}
+html.fx .nav button{transition:transform .12s,background .12s}
+html.fx .nav button:hover{transform:translateX(3px)}
+html.fx .top{background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.fx .page.enter{animation:pageIn .5s cubic-bezier(.2,.7,.2,1) both}
+html.fx .v3{box-shadow:inset 0 0 0 1px var(--line),0 14px 30px -18px rgba(10,30,60,.6)}
+@keyframes pageIn{from{opacity:0;transform:perspective(1200px) rotateX(5deg) translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.fx .page.enter{animation:none}html.fx .card,html.fx [data-tilt],.cascade button{transform:none!important;transition:none}}
 </style>
 
-<div id="root"><div class="page"><div class="empty"><h3>NeuroLab Enterprise</h3><p>Conectando con la base de datos…</p></div></div></div>
+<div id="root"><div class="page"><div class="empty"><h3>NeuroLab Enterprise</h3><p>Cargando el sistema…</p></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -268,7 +347,8 @@ function runStack(inShape,layers,label,errs,family,group){
   let sh=inShape.slice(),rows=[],total=0,seenDense=false;
   layers.forEach((l,i)=>{
     const where=label+(i+1),nm=where+' · '+(LNAME[l.type]||l.type);let p=0,out=sh,det='';
-    if(!FAMS[family].types.includes(l.type)){errs.push(where+': el tipo «'+l.type+'» no existe en la familia '+family+'.');rows.push({name:nm,shape:shp(sh),params:0,det:'no válida',group});return;}
+    const insh=sh,pre=label==='G'?'g:':label==='D'?'d:':'';
+    if(!FAMS[family].types.includes(l.type)){errs.push(where+': el tipo «'+l.type+'» no existe en la familia '+family+'.');rows.push({name:nm,shape:shp(sh),ins:shp(insh),params:0,w:0,b:0,units:null,act:'',det:'no válida',group,role:'oculta',ref:pre+'h'+i,kind:l.type});return;}
     if(l.type==='dense'){
       if(sh.length!==1)errs.push(where+': la capa Densa necesita entrada plana; la forma actual es '+shp(sh)+'.'+(family==='CNN'?' Agrega Flatten antes.':''));
       if(!isInt(l.units,1,512))errs.push(where+': neuronas debe ser un entero entre 1 y 512.');
@@ -309,7 +389,9 @@ function runStack(inShape,layers,label,errs,family,group){
       if(sh.length<2)errs.push(where+': la entrada ya es plana.');
       else out=[sh.reduce((a,b)=>a*b,1)];
     }
-    sh=out;total+=p;rows.push({name:nm,shape:shp(sh),params:p,det,group});
+    sh=out;total+=p;
+    const bs=!p?0:l.type==='dense'?l.units:l.type==='conv2d'?l.filters:l.type==='lstm'?4*l.units:l.type==='gru'?6*l.units:l.type==='simplernn'?l.units:0;
+    rows.push({name:nm,shape:shp(sh),ins:shp(insh),params:p,w:p-bs,b:bs,units:l.type==='conv2d'?l.filters:(l.units==null?null:l.units),act:(l.type==='dense'||l.type==='conv2d')?l.act:RECUR.includes(l.type)?'tanh (interna)':'',det,group,role:'oculta',ref:pre+'h'+i,kind:l.type});
   });
   return{sh,rows,total};
 }
@@ -326,13 +408,13 @@ function validateArch(family,cfg,maxL){
     });
     if(!errs.length){
       const gs=runStack([cfg.latent_dim],cfg.generator,'G',errs,family,'Generador');
-      rows.push({name:'G · Entrada latente',shape:shp([cfg.latent_dim]),params:0,det:'',group:'Generador'},...gs.rows);
+      rows.push({name:'G · Entrada latente',shape:shp([cfg.latent_dim]),ins:'—',params:0,w:0,b:0,units:cfg.latent_dim,act:'',det:'',group:'Generador',role:'entrada',ref:'g:in',kind:'input'},...gs.rows);
       const go=gs.sh.length===1?gs.sh[0]*cfg.data_dim+cfg.data_dim:0;
-      rows.push({name:'G · Salida',shape:shp([cfg.data_dim]),params:go,det:'tanh',group:'Generador'});
+      rows.push({name:'G · Salida',shape:shp([cfg.data_dim]),ins:shp(gs.sh),params:go,w:go-cfg.data_dim,b:cfg.data_dim,units:cfg.data_dim,act:'tanh',det:'tanh',group:'Generador',role:'salida',ref:'g:out',kind:'output'});
       const ds=runStack([cfg.data_dim],cfg.discriminator,'D',errs,family,'Discriminador');
-      rows.push({name:'D · Entrada datos',shape:shp([cfg.data_dim]),params:0,det:'',group:'Discriminador'},...ds.rows);
+      rows.push({name:'D · Entrada datos',shape:shp([cfg.data_dim]),ins:'—',params:0,w:0,b:0,units:cfg.data_dim,act:'',det:'',group:'Discriminador',role:'entrada',ref:'d:in',kind:'input'},...ds.rows);
       const dout=ds.sh.length===1?ds.sh[0]+1:0;
-      rows.push({name:'D · Salida',shape:'(1)',params:dout,det:'sigmoid',group:'Discriminador'});
+      rows.push({name:'D · Salida',shape:'(1)',ins:shp(ds.sh),params:dout,w:dout?dout-1:0,b:1,units:1,act:'sigmoid',det:'sigmoid',group:'Discriminador',role:'salida',ref:'d:out',kind:'output'});
       params=gs.total+go+ds.total+dout;
     }
   }else{
@@ -341,13 +423,14 @@ function validateArch(family,cfg,maxL){
     if(!Array.isArray(inp)||inp.length!==need||inp.some((v,i)=>!isInt(v,lim[i][0],lim[i][1])))errs.push('Forma de entrada no válida para '+family+' (revisa los límites de cada dimensión).');
     if(!Array.isArray(cfg.layers))errs.push('Las capas deben ser una lista.');
     else if(cfg.layers.length>maxL)errs.push('Máximo '+maxL+' capas ocultas.');
+    else if(cfg.layers.length<1)errs.push('Agrega al menos una capa oculta entre la Entrada y la Salida.');
     if(!isInt(cfg.out,1,100))errs.push('Las neuronas de salida deben ser un entero entre 1 y 100.');
     if(!errs.length){
-      rows.push({name:'Entrada',shape:shp(inp),params:0,det:''});
+      rows.push({name:'Entrada',shape:shp(inp),ins:'—',params:0,w:0,b:0,units:inp.reduce((a,b)=>a*b,1),act:'',det:'',role:'entrada',ref:'in',kind:'input'});
       const r=runStack(inp,cfg.layers,'C',errs,family);
       rows.push(...r.rows);params=r.total;
       if(r.sh.length!==1)errs.push('La salida necesita una entrada plana; forma actual '+shp(r.sh)+(family==='CNN'?'. Agrega Flatten.':'.'));
-      else{const p=r.sh[0]*cfg.out+cfg.out;params+=p;rows.push({name:'Salida',shape:shp([cfg.out]),params:p,det:cfg.out===1?'sigmoid':'softmax'});}
+      else{const p=r.sh[0]*cfg.out+cfg.out;params+=p;rows.push({name:'Salida',shape:shp([cfg.out]),ins:shp(r.sh),params:p,w:p-cfg.out,b:cfg.out,units:cfg.out,act:cfg.out===1?'sigmoid':'softmax',det:cfg.out===1?'sigmoid':'softmax',role:'salida',ref:'out',kind:'output'});}
     }
   }
   return{ok:errs.length===0,errors:errs,rows,params};
@@ -740,6 +823,7 @@ svc.transitionVersion=def('POST','/api/v1/model-versions/{id}/transition',async(
   const{r,u}=need(v.project_id,'read');
   if(!(MV_NEXT[v.status]||[]).includes(to))throw E(409,'Transición no permitida: '+v.status+' → '+to+'.');
   if(!canDo(r,MV_MIN[to]==='owner'?'approve':'review'))throw E(403,'Tu rol ('+ROLE_ES[r]+') no permite pasar a «'+to+'».');
+  if(to==='revisado'){const jb=DB.training_jobs.find(x=>x.id===v.job_id);if(!jb||!String(jb.notes||'').trim())throw E(409,'Antes de marcar el modelo como revisado, registra tus conclusiones en Evaluación (notas del entrenamiento).');}
   const old=v.status;v.status=to;
   audit('modelo_estado',v.project_id,{version:v.version,de:old,a:to});persist();bus.emit({type:'data'});
 });
@@ -936,8 +1020,8 @@ const can=a=>!!(U.proj&&canDo(U.proj.role,a));
 const pill=s=>'<span class="pill '+esc(s)+'">'+esc(STATE_ES[s]||s)+'</span>';
 const bar=v=>'<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+(v||0)+'"><i style="width:'+(v||0)+'%"></i></div>';
 const tbl=(heads,rows,cls)=>'<div class="scroll"><table class="t '+(cls||'')+'"><thead><tr>'+heads.map(h=>'<th'+(h[0]==='#'?' class="n"':'')+'>'+esc(h.replace(/^#/,''))+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
-const empty=(t,d,a)=>'<div class="empty"><h3>'+esc(t)+'</h3><p>'+d+'</p>'+(a||'')+'</div>';
-const head=(t,d,extra)=>'<div class="pagehead"><div><h1>'+esc(t)+'</h1>'+(d?'<p>'+d+'</p>':'')+'</div>'+(extra?'<div class="row">'+extra+'</div>':'')+'</div>';
+const empty=(t,d,a)=>'<div class="empty"><h3>'+esc(t)+'</h3>'+(a||'')+'</div>';
+const head=(t,d,extra)=>'<div class="pagehead"><div><h1>'+esc(t)+'</h1></div>'+(extra?'<div class="row">'+extra+'</div>':'')+'</div>';
 const flashHTML=()=>{const f=U.flash;if(!f)return '';return '<div class="banner '+(f.k||'ok')+'" role="status">'+esc(f.m)+(f.d&&f.d.length?'<ul>'+f.d.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>';};
 const setFlash=(m,k,d)=>{U.flash={m,k:k||'ok',d};};
 async function guard(fn){
@@ -948,16 +1032,19 @@ function logoSVG(sz){return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 40
 async function readFiles(input){return Promise.all(Array.from(input.files||[]).map(async f=>({name:f.name,size:f.size,type:f.type,text:await f.text()})));}
 
 function loginHTML(){
-  return '<div class="page" style="max-width:440px;margin:0 auto;padding-top:48px"><div class="row" style="gap:12px;color:var(--accent);margin-bottom:18px">'+logoSVG(44)+'<div style="color:var(--fg)"><h1 style="font-size:26px">NeuroLab Enterprise</h1><div class="muted">Diseña, entrena y evalúa redes neuronales.</div></div></div>'
-  +'<section class="panel"><div class="ph"><h2>Ingresar</h2></div><form data-form="login" autocomplete="on"><div class="fields" style="grid-template-columns:1fr">'
+  return '<div class="page login3d"><div class="row" style="gap:12px;color:var(--accent);margin-bottom:18px;justify-content:space-between"><div class="row" style="gap:12px">'+logoSVG(44)+'<div style="color:var(--fg)"><h1 style="font-size:26px">NeuroLab Enterprise</h1></div></div><button class="chip" data-act="fx" aria-pressed="'+FX.on+'" style="cursor:pointer">3D: '+(FX.on?'sí':'no')+'</button></div>'
+  +'<section class="panel" data-tilt><div class="ph"><h2>Ingresar</h2></div><form data-form="login" autocomplete="on"><div class="fields" style="grid-template-columns:1fr">'
   +'<label class="f" for="lg-u">Usuario<input id="lg-u" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="64" value="'+esc(U.lu||'')+'"></label>'
   +'<label class="f" for="lg-p">Contraseña<input id="lg-p" name="password" type="password" autocomplete="current-password" required maxlength="128"></label></div>'
   +'<div class="row" style="margin-top:12px"><button class="btn primary" type="submit">Ingresar</button></div></form>'
-  +'<p class="hint" style="margin-top:14px">Después de ingresar, carga tus tablas CSV en <b>Configuración → Importar CSV</b>. Sin base de datos: cada tabla es un archivo CSV.</p></section></div>';
+  +'</section></div>';
 }
+const NAVG=[['Plataforma',['dashboard','proyectos','fundamentos']],['Ruta del proyecto · cascada',['datasets','arquitecturas','entrenamientos','evaluacion','modelos','reportes']],['Sistema',['admin','config']]];
+const PH_OF={datasets:['datos',1],arquitecturas:['arquitectura',1],entrenamientos:['entrenamiento',2],evaluacion:['evaluacion',3],modelos:['modelo',4],reportes:['reporte',4]};
 function shellHTML(){
-  return '<div class="app" id="app"><nav class="nav" id="nav" aria-label="Módulos"><div class="brand">'+logoSVG(26)+'NeuroLab</div>'
-  +MODS.map(m=>'<button type="button" data-act="nav" data-v="'+m[1]+'"'+(m[1]==='admin'?' data-admin="1"':'')+'><span class="mid">'+m[0]+'</span>'+esc(m[2])+'</button>').join('')
+  const nav=NAVG.map(gr=>'<div class="sec">'+esc(gr[0])+'</div>'+gr[1].map(v=>{const m=MODS.find(x=>x[0]&&x[1]===v),ph=PH_OF[v];
+    return '<button type="button" data-act="nav" data-v="'+v+'"'+(v==='admin'?' data-admin="1"':'')+(ph?' data-ph="'+ph[0]+'" style="--lv:'+ph[1]+'"':'')+'><span class="mid">'+m[0]+'</span><span class="nl">'+esc(m[2])+'</span><span class="st"></span></button>';}).join('')).join('');
+  return '<div class="app" id="app"><nav class="nav" id="nav" aria-label="Módulos"><div class="brand">'+logoSVG(26)+'NeuroLab</div>'+nav
   +'<div class="sp"></div><div class="small">Datos en CSV · sin base de datos</div></nav><div class="scrim" data-act="menu"></div>'
   +'<div class="main"><header class="top"><div class="topin"><div class="row"><button class="btn sm menu" data-act="menu" aria-label="Abrir menú">☰ Menú</button><div class="crumbs" id="crumbs" aria-label="Migas de pan"></div></div><div class="tools" id="tools"></div></div></header><main class="page" id="content" tabindex="-1"></main></div></div>';
 }
@@ -966,11 +1053,11 @@ async function header(){
   const rtc='<span class="chip'+(bus.rt?'':' off')+'" title="Canal de eventos en tiempo real"><span class="d"></span>'+(bus.rt?'Tiempo real':'Sin conexión')+'</span>';
   const dirty=u.role==='admin'&&isDirty()?'<button class="chip" data-act="goData" title="Hay cambios que aún no se exportaron a CSV" style="cursor:pointer;color:var(--warn)">● CSV sin exportar</button>':'';
   const sel='<label class="sr" style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)">Proyecto<select id="ctxProj" data-bind="ctx" style="width:auto;max-width:200px"><option value="">— ninguno —</option>'+ps.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===U.pid?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label>';
-  g('tools').innerHTML=sel+rtc+dirty+'<span class="chip" title="'+esc(u.email)+'">'+esc(u.display_name)+' · '+(u.role==='admin'?'Administrador':'Usuario')+'</span><button class="btn sm" data-act="logout">Salir</button>';
+  g('tools').innerHTML=sel+rtc+'<button class="chip" data-act="fx" aria-pressed="'+FX.on+'" title="Efectos 3D de la interfaz" style="cursor:pointer">3D: '+(FX.on?'sí':'no')+'</button>'+dirty+'<span class="chip" title="'+esc(u.email)+'">'+esc(u.display_name)+' · '+(u.role==='admin'?'Administrador':'Usuario')+'</span><button class="btn sm" data-act="logout">Salir</button>';
   const pj=ps.find(p=>p.id===U.pid),pro=['arquitecturas','datasets','entrenamientos','evaluacion','modelos','reportes'].includes(U.view)||(U.view==='proyectos'&&U.open);
   let c='<span>NeuroLab</span> › '+(pro&&pj?'<span>'+esc(pj.name)+'</span> › ':'')+'<b>'+esc(U.view==='proyectos'&&U.open?(PTABS.find(t=>t[0]===U.ptab)||[0,'Contexto'])[1]:modName(U.view))+'</b>';
   g('crumbs').innerHTML=c;
-  $$nav(u);
+  $$nav(u);navPhases(U.pid&&pj?pipelineOf(U.pid):null);
 }
 function $$nav(u){Array.from(document.querySelectorAll('#nav button[data-v]')).forEach(b=>{if(b.dataset.v===U.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');if(b.dataset.admin)b.style.display=u.role==='admin'?'':'none';});}
 async function loadProj(){
@@ -991,11 +1078,11 @@ async function render(){
     out={h:'<div class="banner bad">'+esc(e instanceof HttpError?e.message:'No se pudo mostrar este módulo.')+'</div>'};if(!(e instanceof HttpError))console.error(e);
   }
   if(my!==RID)return;
-  const c=g('content');c.innerHTML=flashHTML()+out.h;U.flash=null;
+  const c=g('content');c.innerHTML=flashHTML()+out.h;U.flash=null;if(U.anim){c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');U.anim=false;}
   if(out.f)out.f();
   g('app').classList.remove('open');
 }
-function go(view){U.view=view;if(view==='proyectos')U.open=false;U.confirm=null;try{if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);}catch(e){}render();}
+function go(view){U.anim=true;U.view=view;if(view==='proyectos')U.open=false;U.confirm=null;try{if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);}catch(e){}render();}
 function needProject(title){
   return {h:head(title)+empty('Selecciona un proyecto','Este módulo trabaja sobre un proyecto. Elige uno en el selector de la parte superior o abre la lista.','<p><button class="btn primary" data-act="nav" data-v="proyectos">Ver proyectos</button></p>')};
 }
@@ -1029,6 +1116,7 @@ V.dashboard=async()=>{
   if(typeof window.tf!=='undefined'){tfv='v'+((window.tf.version&&window.tf.version.tfjs)||'?');try{be=window.tf.getBackend()||'';}catch(e){}}
   const dt=demoTarget();
   const body=head('Inicio','Resumen de tus proyectos, entrenamientos y del estado del sistema.')
+  +rutaPanelHTML(ps)
   +'<div class="cards"><div class="card"><span>Proyectos</span><b>'+ps.length+'</b><small>accesibles para ti</small></div><div class="card"><span>Entrenamientos activos</span><b>'+act+'</b><small>'+q+' en cola</small></div><div class="card"><span>Modelos</span><b>'+vers.length+'</b><small>'+vers.filter(v=>v.status==='aprobado').length+' aprobados</small></div><div class="card"><span>Alertas</span><b>'+alerts.length+'</b><small>requieren atención</small></div></div>'
   +'<section class="panel"><div class="ph"><h2>Entrenamientos recientes</h2>'+(dt&&!jobs.length?'<button class="btn primary" data-act="demo">Entrenar demostración reproducible</button>':'')+'</div>'
   +(jobs.length?tbl(['Entrenamiento','Proyecto','Arquitectura','Estado','Progreso','#Exact. val.','Inicio',''],jobs.slice(0,8).map(j=>'<tr><td class="mono">'+esc(j.no)+(j.label?' <span class="muted">'+esc(j.label)+'</span>':'')+'</td><td>'+esc(j.project)+'</td><td>'+esc(j.arch)+'</td><td>'+pill(j.status)+'</td><td style="min-width:110px">'+bar(j.progress)+'</td><td class="n mono">'+pct(j.last_json&&j.last_json.val_acc)+'</td><td class="mono">'+fmtDT(j.started_at||j.created_at)+'</td><td><button class="btn sm" data-act="openJob" data-id="'+esc(j.id)+'" data-p="'+esc(j.project_id)+'">Ver</button></td></tr>'))
@@ -1037,7 +1125,7 @@ V.dashboard=async()=>{
   +'<section class="panel"><div class="ph"><h2>Alertas e indicadores</h2></div>'+(alerts.length?alerts.map(a=>'<div class="banner '+a[0]+'">'+esc(a[1])+'</div>').join(''):'<div class="banner ok">Sin alertas.</div>')
   +'<h3 style="margin:8px 0">Entrenamientos por estado</h3>'+Object.keys(STATE_ES).map(s=>'<div class="row" style="margin-bottom:4px"><span style="width:100px">'+pill(s)+'</span><div style="flex:1;min-width:80px">'+bar(jobs.length?Math.round((cnt[s]||0)/jobs.length*100):0)+'</div><span class="mono">'+(cnt[s]||0)+'</span></div>').join('')+'</section></div>';
   LIVE=()=>{if(U.view==='dashboard')render();};
-  return{h:body};
+  return{h:body,f:rutaInit};
 };
 A.demo=el=>guard(async()=>{
   const t=demoTarget();if(!t)throw E(409,'No hay una arquitectura y un dataset compatibles donde puedas entrenar.');
@@ -1056,7 +1144,7 @@ V.proyectos=async()=>{
       if(U.ptab==='contexto')inner=await projContext();
       else if(U.ptab==='historial')inner=await V.hist();
       else inner=await V[U.ptab]();
-      return{h:head(U.proj.p.name,esc(U.proj.p.description||'Sin descripción.'),'<span class="chip">Tu rol: '+ROLE_ES[U.proj.role]+'</span><button class="btn sm" data-act="closeProject">← Todos los proyectos</button>')+tabs+inner.h,f:inner.f};
+      return{h:head(U.proj.p.name,'','<span class="chip">Tu rol: '+ROLE_ES[U.proj.role]+'</span><button class="btn sm" data-act="closeProject">← Todos los proyectos</button>')+tabs+inner.h,f:inner.f};
     }
   }
   const q=U.q||'',st=U.pst||'';
@@ -1072,7 +1160,7 @@ async function projContext(){
   const{p,role,members}=U.proj,own=canDo(role,'manage'),cand=DB.users.filter(u=>u.status==='activo'&&!members.some(m=>m.user_id===u.id));
   const h='<div class="g2"><section class="panel"><div class="ph"><h2>Contexto</h2>'+pill(p.status)+'</div><dl class="kv"><dt>Propietario</dt><dd>'+esc(uname(p.owner_id))+'</dd><dt>Creado</dt><dd>'+fmtDT(p.created_at)+'</dd><dt>Etiquetas</dt><dd>'+(p.tags.length?p.tags.map(t=>'<span class="chip" style="margin-right:4px">'+esc(t)+'</span>').join(''):'—')+'</dd><dt>Arquitecturas</dt><dd>'+DB.architectures.filter(a=>a.project_id===p.id).length+'</dd><dt>Datasets</dt><dd>'+DB.datasets.filter(a=>a.project_id===p.id).length+'</dd><dt>Entrenamientos</dt><dd>'+DB.training_jobs.filter(a=>a.project_id===p.id).length+'</dd><dt>Modelos</dt><dd>'+DB.model_versions.filter(a=>a.project_id===p.id).length+'</dd></dl>'
   +'<h3 style="margin:14px 0 6px">Documentación</h3><pre class="code" style="white-space:pre-wrap;max-height:200px">'+esc(p.doc||'Sin documentación.')+'</pre></section>'
-  +'<section class="panel"><div class="ph"><h2>Editar proyecto</h2></div>'+(own?'<form data-form="editProject"><div class="fields"><label class="f" for="ep-name">Nombre<input type="text" id="ep-name" name="name" value="'+esc(p.name)+'" maxlength="80"></label><label class="f" for="ep-st">Estado<select id="ep-st" name="status"><option value="activo"'+(p.status==='activo'?' selected':'')+'>Activo</option><option value="archivado"'+(p.status==='archivado'?' selected':'')+'>Archivado</option></select></label></div><label class="f" for="ep-tags" style="margin-bottom:12px">Etiquetas<input type="text" id="ep-tags" name="tags" value="'+esc(p.tags.join(', '))+'"></label><label class="f" for="ep-desc" style="margin-bottom:12px">Descripción<textarea id="ep-desc" name="description">'+esc(p.description)+'</textarea></label><label class="f" for="ep-doc" style="margin-bottom:12px">Documentación<textarea id="ep-doc" name="doc" style="min-height:110px">'+esc(p.doc)+'</textarea></label><button class="btn primary" type="submit">Guardar cambios</button></form>':'<p class="hint">Solo el propietario o el administrador edita el proyecto.</p>')+'</section></div>'
+  +'<section class="panel"><div class="ph"><h2>Editar proyecto</h2></div>'+(own?'<form data-form="editProject"><div class="fields"><label class="f" for="ep-name">Nombre<input type="text" id="ep-name" name="name" value="'+esc(p.name)+'" maxlength="80"></label><label class="f" for="ep-st">Estado<select id="ep-st" name="status"><option value="activo"'+(p.status==='activo'?' selected':'')+'>Activo</option><option value="archivado"'+(p.status==='archivado'?' selected':'')+'>Archivado</option></select></label></div><label class="f" for="ep-tags" style="margin-bottom:12px">Etiquetas<input type="text" id="ep-tags" name="tags" value="'+esc(p.tags.join(', '))+'"></label><label class="f" for="ep-desc" style="margin-bottom:12px">Descripción<textarea id="ep-desc" name="description">'+esc(p.description)+'</textarea></label><label class="f" for="ep-doc" style="margin-bottom:12px">Documentación<textarea id="ep-doc" name="doc" style="min-height:110px">'+esc(p.doc)+'</textarea></label><button class="btn primary" type="submit">Guardar cambios</button></form>':'<div class="banner warn">Solo el propietario o el administrador edita el proyecto.</div>')+'</section></div>'
   +'<section class="panel"><div class="ph"><h2>Miembros y permisos</h2></div>'+tbl(['Usuario','Correo','Rol',''],members.map(m=>'<tr><td>'+esc(m.name)+'</td><td class="mono">'+esc(m.email)+'</td><td>'+(own?'<select data-bind="mrole" data-uid="'+esc(m.user_id)+'" aria-label="Rol de '+esc(m.name)+'" style="width:auto"><option value="owner"'+(m.role==='owner'?' selected':'')+'>Propietario</option><option value="editor"'+(m.role==='editor'?' selected':'')+'>Editor</option><option value="viewer"'+(m.role==='viewer'?' selected':'')+'>Lector</option></select>':ROLE_ES[m.role])+'</td><td>'+(own?'<button class="btn sm danger" data-act="rmMember" data-uid="'+esc(m.user_id)+'">Quitar</button>':'')+'</td></tr>'))
   +(own&&cand.length?'<form data-form="addMember" class="row" style="margin-top:12px"><label class="f" for="am-u" style="min-width:200px">Agregar usuario<select id="am-u" name="uid">'+cand.map(u=>'<option value="'+esc(u.id)+'">'+esc(u.display_name)+'</option>').join('')+'</select></label><label class="f" for="am-r">Rol<select id="am-r" name="role"><option value="editor">Editor</option><option value="viewer">Lector</option><option value="owner">Propietario</option></select></label><button class="btn" type="submit" style="align-self:flex-end">Agregar</button></form>':'')+'</section>';
   return{h};
@@ -1094,14 +1182,14 @@ F.newProject=f=>guard(async()=>{const id=await svc.createProject({name:f.name.va
 F.editProject=f=>guard(async()=>{await svc.updateProject(U.pid,{name:f.name.value,description:f.description.value,tags:f.tags.value,doc:f.doc.value,status:f.status.value});setFlash('Proyecto actualizado.');render();});
 F.addMember=f=>guard(async()=>{await svc.addMember(U.pid,f.uid.value,f.role.value);setFlash('Miembro agregado.');render();});
 B.mrole=el=>guard(async()=>{await svc.setMember(U.pid,el.dataset.uid,el.value);setFlash('Rol actualizado.');render();});
-B.ctx=el=>{U.pid=el.value||null;U.jobSel=null;U.draft=null;U.sel=-1;if(!U.pid)U.open=false;render();};
+B.ctx=el=>{U.pid=el.value||null;U.jobSel=null;U.draft=null;U.sel='in';if(!U.pid)U.open=false;render();};
 let qt_=0;
 B.pq=el=>{U.q=el.value;clearTimeout(qt_);qt_=setTimeout(()=>{render().then(()=>{const i=g('pq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}});},250);};
 B.pst=el=>{U.pst=el.value;render();};
 A.nav=el=>go(el.dataset.v);
 A.menu=()=>g('app').classList.toggle('open');
 A.goData=()=>{U.cfg='exportar';go('config');};
-F.login=f=>guard(async()=>{U.lu=f.username.value;const u=await svc.login(f.username.value,f.password.value);f.password.value='';U.view='dashboard';U.open=false;U.imp=null;const ps=await svc.listProjects();U.pid=ps.length?ps[0].id:null;if(u.role==='admin')setFlash('Sesión iniciada. Para cargar tus CSV ve a Configuración → Importar CSV.');render();setTimeout(schedule,0);});
+F.login=f=>guard(async()=>{U.lu=f.username.value;const u=await svc.login(f.username.value,f.password.value);f.password.value='';U.view='dashboard';U.open=false;U.imp=null;const ps=await svc.listProjects();U.pid=ps.length?ps[0].id:null;render();setTimeout(schedule,0);});
 A.logout=()=>guard(async()=>{await svc.logout();U.pid=null;U.proj=null;render();});
 A.importCsv=()=>guard(async()=>{
   const inp=g('csvImport');if(!inp||!inp.files.length)throw E(422,'Selecciona uno o varios archivos CSV de tablas.');
@@ -1114,16 +1202,16 @@ const CAP=32;
 const shpNums=s=>(String(s).match(/\d+/g)||[]).map(Number);
 function spec3D(family,cfg,rows){
   if(family==='Feedforward'){
-    const L=[{n:cfg.input[0],label:'Entrada',sub:cfg.input[0]+' var.',k:'in'}];
-    cfg.layers.filter(l=>l.type==='dense').forEach((l,i)=>L.push({n:l.units,label:'Oculta '+(i+1),sub:l.units+' · '+l.act,k:'hid'}));
-    L.push({n:cfg.out,label:'Salida',sub:cfg.out+' · '+(cfg.out===1?'sigmoid':'softmax'),k:'out'});
+    const L=[{n:cfg.input[0],label:'Entrada',sub:cfg.input[0]+' var.',k:'in',ref:'in'}];let nh=0;
+    cfg.layers.forEach((l,i)=>{if(l.type==='dense')L.push({n:l.units,label:'Oculta '+(++nh),sub:l.units+' · '+l.act,k:'hid',ref:'h'+i});});
+    L.push({n:cfg.out,label:'Salida',sub:cfg.out+' · '+(cfg.out===1?'sigmoid':'softmax'),k:'out',ref:'out'});
     return{mode:'neurons',stacks:[{title:'',layers:L}]};
   }
   if(family==='GAN'){
-    const mk=(inn,ls,outn,lab)=>[{n:inn,label:lab,sub:inn+'',k:'in'}].concat(ls.filter(l=>l.type==='dense').map((l,i)=>({n:l.units,label:'Oculta '+(i+1),sub:l.units+' · '+l.act,k:'hid'})),[{n:outn,label:'Salida',sub:outn+'',k:'out'}]);
-    return{mode:'neurons',stacks:[{title:'Generador',layers:mk(cfg.latent_dim,cfg.generator,cfg.data_dim,'Ruido')},{title:'Discriminador',layers:mk(cfg.data_dim,cfg.discriminator,1,'Datos')}]};
+    const mk=(inn,ls,outn,lab,pre)=>{let nh=0;return [{n:inn,label:lab,sub:inn+'',k:'in',ref:pre+'in'}].concat(ls.map((l,i)=>l.type==='dense'?{n:l.units,label:'Oculta '+(++nh),sub:l.units+' · '+l.act,k:'hid',ref:pre+'h'+i}:null).filter(Boolean),[{n:outn,label:'Salida',sub:outn+'',k:'out',ref:pre+'out'}]);};
+    return{mode:'neurons',stacks:[{title:'Generador',layers:mk(cfg.latent_dim,cfg.generator,cfg.data_dim,'Ruido','g:')},{title:'Discriminador',layers:mk(cfg.data_dim,cfg.discriminator,1,'Datos','d:')}]};
   }
-  return{mode:'blocks',blocks:(rows||[]).map(r=>({label:r.name.replace(/^C\d+ · /,''),sub:r.shape,shape:shpNums(r.shape)}))};
+  return{mode:'blocks',blocks:(rows||[]).map(r=>({label:r.name.replace(/^C\d+ · /,''),sub:r.shape,shape:shpNums(r.shape),ref:r.ref}))};
 }
 function spec3DFromArch(family,cfg){const v=validateArch(family,cfg);return v.ok?spec3D(family,cfg,v.rows):null;}
 const Net3D={
@@ -1135,19 +1223,20 @@ const Net3D={
     if(this.inst)this.inst.setSpec(spec);
   },
   setWeights(w){if(this.inst)this.inst.setWeights(w);},
+  setSel(ref){if(this.inst)this.inst.setSel(ref);},
   dispose(){if(this.inst){this.inst.dispose();this.inst=null;}},
   create(box,opts){
     const T=window.THREE;let renderer;
-    box.innerHTML='<canvas aria-label="Red neuronal en 3D: arrastra para girar, usa la rueda para acercar" role="img"></canvas><div class="tb"><button class="btn" data-k="rot">Giro: sí</button><button class="btn" data-k="pulse">Pulso: sí</button><button class="btn" data-k="reset">Reiniciar vista</button><button class="btn" data-k="in">＋</button><button class="btn" data-k="out">－</button></div><div class="hintb">Arrastra para girar · rueda para acercar</div>';
+    box.innerHTML='<canvas aria-label="Red neuronal en 3D: arrastra para girar, usa la rueda para acercar" role="img"></canvas><div class="tb"><button class="btn" data-k="rot">Giro: sí</button><button class="btn" data-k="pulse">Pulso: sí</button><button class="btn" data-k="reset">Reiniciar vista</button><button class="btn" data-k="in">＋</button><button class="btn" data-k="out">－</button></div>';
     const cv=box.querySelector('canvas');
     try{renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){box.innerHTML='<div class="empty" style="border:0">Tu navegador no pudo iniciar WebGL; la vista 3D no está disponible.</div>';return null;}
     const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,1.6,0.1,200);
     scene.add(new T.AmbientLight(0xffffff,0.75));const dl=new T.DirectionalLight(0xffffff,0.8);dl.position.set(4,8,6);scene.add(dl);
     const grp=new T.Group();scene.add(grp);
-    const st={th:-0.9,ph:1.2,rad:14,tgt:new T.Vector3(),rot:opts.rot!==false,pulse:true,t0:performance.now(),layerMats:[],pairs:[],nLayers:1,defRad:14};
+    const st={th:-0.9,ph:1.2,rad:14,tgt:new T.Vector3(),rot:opts.rot!==false,pulse:true,t0:performance.now(),layerMats:[],layerRefs:[],sel:null,pairs:[],nLayers:1,defRad:14};
     const ac=new AbortController(),sig={signal:ac.signal};
     let drag=null,raf=0,alive=true;
-    const clear=()=>{while(grp.children.length){const o=grp.children[0];grp.remove(o);o.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material){if(n.material.map)n.material.map.dispose();n.material.dispose();}});}st.layerMats=[];st.pairs=[];};
+    const clear=()=>{while(grp.children.length){const o=grp.children[0];grp.remove(o);o.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material){if(n.material.map)n.material.map.dispose();n.material.dispose();}});}st.layerMats=[];st.layerRefs=[];st.pairs=[];};
     const label=(txt,sub,x,y,z)=>{
       const c=document.createElement('canvas');c.width=256;c.height=96;const x2=c.getContext('2d');
       x2.fillStyle=cssVar('--fg')||'#222';x2.font='600 30px sans-serif';x2.textAlign='center';x2.fillText(txt,128,38);
@@ -1168,7 +1257,7 @@ const Net3D={
             s.layers.forEach((l,li)=>{
               const ids=shown(l.n),m=ids.length,cc=Math.ceil(Math.sqrt(m)),rr=Math.ceil(m/cc),pl=[];
               const mat=new T.MeshStandardMaterial({color:cols[l.k]||0x4C7BE0,emissive:cols[l.k]||0x4C7BE0,emissiveIntensity:0.12,roughness:0.45});
-              st.layerMats.push(mat);
+              st.layerMats.push(mat);st.layerRefs.push(l.ref);
               ids.forEach((id,k)=>{const r=Math.floor(k/cc),c=k%cc,y=(r-(rr-1)/2)*0.85,z=(c-(cc-1)/2)*0.85+zs[si];const mesh=new T.Mesh(geo,mat);mesh.position.set(li*GX,y,z);grp.add(mesh);pl.push({id,x:li*GX,y,z});maxY=Math.max(maxY,Math.abs(y)+1);});
               pos.push(pl);maxX=Math.max(maxX,li*GX);
               grp.add(label(l.label,l.sub,li*GX,(rr/2)*0.85+1.1,zs[si]));
@@ -1189,7 +1278,7 @@ const Net3D={
           bl.forEach((b,i)=>{
             const s=b.shape,w=s.length===3?0.25+Math.log2(s[2]+1)*0.35:0.35,h=s.length>=1?sc(s.length===1?s[0]:s[0]):1,d=s.length===3?sc(s[1]):s.length===2?sc(s[1]):0.5;
             const col=i===0?0x56B4E9:i===bl.length-1?0xE69F00:0x4C7BE0;
-            const mat=new T.MeshStandardMaterial({color:col,transparent:true,opacity:0.6,roughness:0.5,emissive:col,emissiveIntensity:0.1});st.layerMats.push(mat);
+            const mat=new T.MeshStandardMaterial({color:col,transparent:true,opacity:0.6,roughness:0.5,emissive:col,emissiveIntensity:0.1});st.layerMats.push(mat);st.layerRefs.push(b.ref);
             const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),mat);x+=w/2;mesh.position.set(x,0,0);grp.add(mesh);
             const ed=new T.LineSegments(new T.EdgesGeometry(mesh.geometry),new T.LineBasicMaterial({color:col}));ed.position.copy(mesh.position);grp.add(ed);
             if(prev!==null){const gm=new T.BufferGeometry().setFromPoints([new T.Vector3(prev,0,0),new T.Vector3(x,0,0)]);grp.add(new T.Line(gm,new T.LineBasicMaterial({color:0x8896a6})));}
@@ -1199,6 +1288,7 @@ const Net3D={
         }
         st.rad=st.defRad;
       },
+      setSel(ref){st.sel=ref||null;},
       setWeights(W){
         if(!W||!st.pairs.length)return;
         const K=W.filter((_,i)=>i%2===0);
@@ -1233,7 +1323,7 @@ const Net3D={
       if(st.rot&&!drag)st.th+=0.004;
       cam.position.set(st.tgt.x+st.rad*Math.sin(st.ph)*Math.cos(st.th),st.tgt.y+st.rad*Math.cos(st.ph),st.tgt.z+st.rad*Math.sin(st.ph)*Math.sin(st.th));cam.lookAt(st.tgt);
       const cur=Math.floor(t*1.5)%Math.max(1,st.nLayers);
-      st.layerMats.forEach((m,i)=>{const on=st.pulse&&(i%st.nLayers)===cur;m.emissiveIntensity+=((on?0.95:0.12)-m.emissiveIntensity)*0.25;});
+      st.layerMats.forEach((m,i)=>{const isSel=st.sel!=null&&st.layerRefs[i]===st.sel,on=st.sel==null&&st.pulse&&(i%st.nLayers)===cur;m.emissiveIntensity+=((isSel?1.3:on?0.95:0.12)-m.emissiveIntensity)*0.25;});
       renderer.render(scene,cam);raf=requestAnimationFrame(loop);
     };
     loop();return I;
@@ -1242,17 +1332,17 @@ const Net3D={
 new MutationObserver(()=>{if(Net3D.inst&&Net3D.inst.lastSpec)Net3D.inst.setSpec(Net3D.inst.lastSpec);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 /* ===== Diagrama 2D (alternativa accesible) ===== */
-function diagram2D(spec){
+function diagram2D(spec,sel){
   if(spec.mode==='blocks'){
     const bl=spec.blocks,W=bl.length*128+20;
-    return '<svg viewBox="0 0 '+W+' 120" width="'+W+'" height="120" role="img" aria-label="Diagrama de bloques de la red">'+bl.map((b,i)=>'<rect class="bx" x="'+(10+i*128)+'" y="22" width="104" height="46" rx="5"/><text class="tl" x="'+(62+i*128)+'" y="42" text-anchor="middle">'+esc(b.label.slice(0,14))+'</text><text class="sl" x="'+(62+i*128)+'" y="58" text-anchor="middle">'+esc(b.sub)+'</text>'+(i?'<line class="ln" x1="'+(i*128-4)+'" y1="45" x2="'+(10+i*128)+'" y2="45"/>':'')).join('')+'</svg>';
+    return '<svg viewBox="0 0 '+W+' 120" width="'+W+'" height="120" role="img" aria-label="Diagrama de bloques de la red">'+bl.map((b,i)=>'<rect class="bx'+(sel&&b.ref===sel?' sel':'')+'" x="'+(10+i*128)+'" y="22" width="104" height="46" rx="5"/><text class="tl" x="'+(62+i*128)+'" y="42" text-anchor="middle">'+esc(b.label.slice(0,14))+'</text><text class="sl" x="'+(62+i*128)+'" y="58" text-anchor="middle">'+esc(b.sub)+'</text>'+(i?'<line class="ln" x1="'+(i*128-4)+'" y1="45" x2="'+(10+i*128)+'" y2="45"/>':'')).join('')+'</svg>';
   }
   return spec.stacks.map(s=>{
     const cols=s.layers,gap=112,W=cols.length*gap+16,H=200,MAXN=7,sp=24,cy=84;
     const pos=cols.map((c,i)=>Array.from({length:Math.min(c.n,MAXN)},(_,j)=>({x:50+i*gap,y:cy+(j-(Math.min(c.n,MAXN)-1)/2)*sp})));
     let o='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Diagrama de la red '+esc(s.title)+'">';
     for(let i=0;i<cols.length-1;i++)pos[i].forEach(a=>pos[i+1].forEach(b=>{o+='<line class="ln" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"/>';}));
-    cols.forEach((c,i)=>{pos[i].forEach(p=>{o+='<circle class="nd'+(c.k==='out'?' out':'')+'" cx="'+p.x+'" cy="'+p.y+'" r="7"/>';});o+='<text class="tl" x="'+(50+i*gap)+'" y="'+(H-30)+'" text-anchor="middle">'+esc(c.label)+'</text><text class="sl" x="'+(50+i*gap)+'" y="'+(H-14)+'" text-anchor="middle">'+esc(c.sub)+'</text>';});
+    cols.forEach((c,i)=>{pos[i].forEach(p=>{o+='<circle class="nd'+(c.k==='out'?' out':'')+(sel&&c.ref===sel?' sel':'')+'" cx="'+p.x+'" cy="'+p.y+'" r="7"/>';});o+='<text class="tl" x="'+(50+i*gap)+'" y="'+(H-30)+'" text-anchor="middle">'+esc(c.label)+'</text><text class="sl" x="'+(50+i*gap)+'" y="'+(H-14)+'" text-anchor="middle">'+esc(c.sub)+'</text>';});
     return (s.title?'<h3 style="margin:8px 0 0">'+esc(s.title)+'</h3>':'')+'<div class="scroll">'+o+'</svg></div>';
   }).join('');
 }
@@ -1260,17 +1350,15 @@ function diagram2D(spec){
 /* ===== M03 Fundamentos neuronales ===== */
 const ACTF={relu:x=>Math.max(0,x),tanh:Math.tanh,sigmoid:x=>1/(1+Math.exp(-x)),elu:x=>x>=0?x:Math.exp(x)-1,linear:x=>x};
 const GLOS=[['Neurona','Unidad que suma sus entradas multiplicadas por pesos, añade un sesgo y aplica una función de activación.'],['Peso','Número que indica cuánto influye una entrada. El entrenamiento los ajusta.'],['Sesgo (bias)','Valor que se suma antes de la activación y desplaza el umbral de la neurona.'],['Función de activación','Introduce no linealidad: relu, tanh, sigmoid, elu o lineal.'],['Capa densa','Cada neurona se conecta con todas las de la capa anterior.'],['Capa oculta','Capa entre la entrada y la salida; aprende representaciones intermedias.'],['Época','Una pasada completa por los datos de entrenamiento.'],['Lote (batch)','Cantidad de muestras que se procesan antes de actualizar los pesos.'],['Pérdida','Medida del error que el entrenamiento intenta reducir.'],['Exactitud','Proporción de predicciones correctas.'],['Sobreajuste','La red memoriza el entrenamiento y falla con datos nuevos: la exactitud de validación se aleja de la de entrenamiento.'],['Dropout','Apaga neuronas al azar durante el entrenamiento para reducir el sobreajuste.'],['Optimizador','Algoritmo que actualiza los pesos: Adam, SGD, RMSprop, Adagrad.'],['Tasa de aprendizaje','Tamaño de cada ajuste de los pesos.'],['Softmax','Convierte la salida en probabilidades que suman 1 (clasificación con 3 o más clases).']];
-const EXAMPLES=[['Círculos: la capa oculta importa','Dos anillos no se separan con una línea. Una capa oculta pequeña ya lo logra.','Feedforward',{input:[2],layers:[{type:'dense',units:8,act:'tanh'}],out:1}],['XOR: una neurona no basta','Sin capa oculta la red solo traza una recta y no resuelve XOR.','Feedforward',{input:[2],layers:[{type:'dense',units:6,act:'relu'},{type:'dense',units:4,act:'relu'}],out:1}],['Espiral: más capas y neuronas','Tres brazos enroscados piden una red más profunda.','Feedforward',{input:[2],layers:[{type:'dense',units:32,act:'relu'},{type:'dense',units:16,act:'relu'},{type:'dense',units:8,act:'relu'}],out:3}]];
 V.fundamentos=async()=>{
   const q=(U.gq||'').toLowerCase();
   const gl=GLOS.filter(x=>!q||(x[0]+x[1]).toLowerCase().includes(q));
   const h=head('Fundamentos neuronales','Conceptos, neuronas, capas, pesos y activaciones, con una red que puedes girar en 3D.')
-  +'<div class="g2"><section class="panel"><div class="ph"><h2>Una neurona</h2></div><p class="hint">y = activación(w₁·x₁ + w₂·x₂ + sesgo). Mueve los controles y mira cómo cambia la salida.</p>'
+  +'<div class="g2"><section class="panel"><div class="ph"><h2>Una neurona</h2></div>'
   +'<div class="fields">'+[['x1','Entrada x₁',-3,3,1,0.5],['x2','Entrada x₂',-3,3,1,-1],['w1','Peso w₁',-3,3,.1,1.2],['w2','Peso w₂',-3,3,.1,-0.8],['b','Sesgo',-3,3,.1,0.3]].map(c=>'<label class="f" for="nu-'+c[0]+'">'+c[1]+' <output id="o-'+c[0]+'" class="mono">'+c[5]+'</output><input type="range" id="nu-'+c[0]+'" data-bind="neuron" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+c[5]+'"></label>').join('')
   +'<label class="f" for="nu-act">Activación<select id="nu-act" data-bind="neuron">'+ACTS.map(a=>'<option value="'+a+'">'+a+'</option>').join('')+'</select></label></div><p class="mono" id="nu-res"></p><canvas id="nu-cv" class="chart" role="img" aria-label="Curva de la función de activación con el punto actual"></canvas></section>'
-  +'<section class="panel"><div class="ph"><h2>Red en 3D</h2></div><p class="hint">Capas como columnas de esferas; cada línea es una conexión con un peso. Con una red entrenada, azul indica peso positivo y naranja negativo.</p><div class="v3" id="d3f"></div></section></div>'
-  +'<section class="panel"><div class="ph"><h2>Ejemplos guiados</h2></div><div class="g2">'+EXAMPLES.map((e,i)=>'<div class="card"><h3>'+esc(e[0])+'</h3><p class="hint" style="margin:6px 0 10px">'+esc(e[1])+'</p><button class="btn sm" data-act="exLoad" data-i="'+i+'">Abrir en el diseñador</button></div>').join('')+'</div></section>'
-  +'<section class="panel"><div class="ph"><h2>Glosario</h2><input type="search" id="gq" data-bind="gq" value="'+esc(U.gq||'')+'" placeholder="Buscar término" aria-label="Buscar en el glosario" style="max-width:240px"></div>'+(gl.length?'<dl class="kv">'+gl.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>':'<p class="hint">Sin resultados.</p>')+'</section>';
+  +'<section class="panel"><div class="ph"><h2>Red en 3D</h2></div><div class="v3" id="d3f"></div></section></div>'
+  +'<section class="panel"><div class="ph"><h2>Glosario</h2><input type="search" id="gq" data-bind="gq" value="'+esc(U.gq||'')+'" placeholder="Buscar término" aria-label="Buscar en el glosario" style="max-width:240px"></div>'+(gl.length?'<dl class="kv">'+gl.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>':'<p class="muted">Sin resultados.</p>')+'</section>';
   return{h,f:()=>{neuronUpdate();Net3D.show('d3f',spec3D('Feedforward',{input:[3],layers:[{type:'dense',units:6,act:'relu'},{type:'dense',units:5,act:'relu'}],out:2}));}};
 };
 function neuronUpdate(){
@@ -1289,78 +1377,120 @@ function neuronUpdate(){
 }
 B.neuron=()=>{if(g('nu-act'))neuronUpdate();};
 B.gq=el=>{U.gq=el.value;clearTimeout(qt_);qt_=setTimeout(()=>{render().then(()=>{const i=g('gq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}});},250);};
-A.exLoad=el=>{const e=EXAMPLES[+el.dataset.i];U.draft={id:null,name:e[0].split(':')[0]+' (ejemplo)',family:e[2],cfg:clone(e[3])};U.sel=-1;setFlash('Ejemplo cargado en el diseñador. Revisa la red y guárdala en el proyecto.');go('arquitecturas');};
-
 /* ===== M04 Diseñador de arquitecturas ===== */
+/* Estructura obligatoria: 1 Entrada (fija, arriba) + N capas ocultas + 1 Salida (fija, abajo). */
 const curStack=()=>U.draft.family==='GAN'?U.draft.cfg[U.side]:U.draft.cfg.layers;
 const INLAB={Feedforward:['Variables de entrada'],RNN:['Pasos de tiempo','Variables por paso'],CNN:['Alto','Ancho','Canales']};
 const layerLbl=l=>(LNAME[l.type]||l.type)+' · '+(l.type==='dense'?l.units+' '+l.act:l.type==='dropout'?l.rate:l.type==='conv2d'?l.filters+'×'+l.kernel:l.type==='maxpool2d'?l.size:l.type==='flatten'?'':l.units);
+const selKey=()=>{const s=U.sel,st=curStack();return s==='out'?'out':(typeof s==='number'&&s>=0&&st[s])?s:'in';};
+const refPre=()=>U.draft.family==='GAN'?(U.side==='generator'?'g:':'d:'):'';
+const selRef=()=>{const k=selKey();return refPre()+(k==='in'?'in':k==='out'?'out':'h'+k);};
 function numF(id,lab,val,k,min,max,step,bind){return '<label class="f" for="'+id+'">'+lab+'<input type="number" id="'+id+'" data-bind="'+bind+'" data-k="'+k+'" value="'+esc(val)+'" min="'+min+'" max="'+max+'" step="'+(step||1)+'"></label>';}
+function ioInfo(){
+  const d=U.draft,c=d.cfg;
+  if(d.family==='GAN')return U.side==='generator'?{in:['Ruido z',c.latent_dim+' valores'],out:['Dato generado',c.data_dim+' valores · tanh']}:{in:['Dato',c.data_dim+' valores'],out:['Real / falso','1 neurona · sigmoid']};
+  const i=d.family==='Feedforward'?c.input[0]+' variable(s)':c.input.join(' × ')+(d.family==='RNN'?' (pasos × variables)':' (alto × ancho × canales)');
+  return{in:['Entrada',i],out:['Salida',c.out+' neurona(s) · '+(c.out===1?'sigmoid':'softmax')]};
+}
+function layersHTML(ed){
+  const st=curStack(),io=ioInfo(),k=selKey(),max=S().maxLayers;
+  const fixed=(key,io2)=>'<div class="li fixed" aria-current="'+(k===key)+'"><button class="lb" data-act="selLayer" data-i="'+key+'"><span class="tag '+key+'">'+(key==='in'?'ENTRADA · 1':'SALIDA · 1')+'</span><b>'+esc(io2[0])+'</b><small>'+esc(io2[1])+'</small></button><span class="lock" title="Capa obligatoria: no se puede quitar ni mover">'+LOCK_SVG+'</span></div>';
+  return fixed('in',io.in)
+  +'<div class="lh"><span>Capas ocultas</span><span class="chip">N = '+st.length+'</span></div>'
+  +st.map((l,i)=>'<div class="li" aria-current="'+(k===i)+'"><button class="lb" data-act="selLayer" data-i="'+i+'">'+(i+1)+'. '+esc(layerLbl(l))+'</button><button class="btn sm" data-act="mvLayer" data-i="'+i+'" data-d="-1" aria-label="Subir"'+(i===0||!ed?' disabled':'')+'>↑</button><button class="btn sm" data-act="mvLayer" data-i="'+i+'" data-d="1" aria-label="Bajar"'+(i===st.length-1||!ed?' disabled':'')+'>↓</button><button class="btn sm danger" data-act="delLayer" data-i="'+i+'" aria-label="Quitar"'+(ed?'':' disabled')+'>✕</button></div>').join('')
+  +'<div class="row" style="margin:2px 0 8px">'+FAMS[U.draft.family].types.map(t=>'<button class="btn sm" data-act="addLayer" data-t="'+t+'"'+(ed&&st.length<max?'':' disabled')+'>+ '+LNAME[t]+'</button>').join('')+'</div>'
+  +fixed('out',io.out);
+}
 function propsHTML(ed){
-  const d=U.draft,dis=ed?'':' disabled';let h='';
-  if(U.sel<0||!curStack()[U.sel]){
-    h='<h3 style="margin-bottom:8px">Propiedades generales</h3>';
-    if(d.family==='GAN')h+=numF('gp-lat','Dimensión latente (ruido)',d.cfg.latent_dim,'latent',2,256,1,'gp')+numF('gp-dat','Dimensión de los datos',d.cfg.data_dim,'data',1,256,1,'gp');
-    else{(INLAB[d.family]||[]).forEach((lb,i)=>{h+=numF('gp-in'+i,lb,d.cfg.input[i],'in'+i,1,500,1,'gp');});h+=numF('gp-out','Neuronas de salida',d.cfg.out,'out',1,100,1,'gp')+'<p class="hint">1 neurona usa sigmoid (2 clases); 2 o más usan softmax.</p>';}
+  const d=U.draft,k=selKey(),c=d.cfg;let h='';
+  if(k==='in'){
+    h='<h3 style="margin-bottom:8px">Entrada</h3>';
+    if(d.family==='GAN')h+=U.side==='generator'?numF('gp-lat','Dimensión latente (ruido)',c.latent_dim,'latent',2,256,1,'gp'):numF('gp-dat','Dimensión de los datos',c.data_dim,'data',1,256,1,'gp');
+    else(INLAB[d.family]||[]).forEach((lb,i)=>{h+=numF('gp-in'+i,lb,c.input[i],'in'+i,1,500,1,'gp');});
+  }else if(k==='out'){
+    h='<h3 style="margin-bottom:8px">Salida</h3>';
+    if(d.family==='GAN')h+=U.side==='generator'?numF('gp-dat','Dimensión de los datos',c.data_dim,'data',1,256,1,'gp'):'<div class="kvrow"><span>Neuronas</span><b>1</b></div><div class="kvrow"><span>Activación</span><b>sigmoid</b></div>';
+    else h+=numF('gp-out','Neuronas de salida',c.out,'out',1,100,1,'gp')+'<div class="kvrow"><span>Activación</span><b>'+(c.out===1?'sigmoid':'softmax')+'</b></div>';
   }else{
-    const l=curStack()[U.sel];h='<h3 style="margin-bottom:8px">Capa '+(U.sel+1)+' · '+esc(LNAME[l.type])+'</h3>';
+    const l=curStack()[k];h='<h3 style="margin-bottom:8px">Capa oculta '+(k+1)+' · '+esc(LNAME[l.type])+'</h3>';
     if(l.type==='dense'||RECUR.includes(l.type))h+=numF('lp-u','Neuronas / unidades',l.units,'units',1,512,1,'lp');
     if(l.type==='dense'||l.type==='conv2d')h+='<label class="f" for="lp-a">Activación<select id="lp-a" data-bind="lp" data-k="act">'+ACTS.map(a=>'<option'+(a===l.act?' selected':'')+'>'+a+'</option>').join('')+'</select></label>';
     if(l.type==='dropout')h+=numF('lp-r','Tasa de dropout',l.rate,'rate',0,0.9,0.05,'lp');
     if(l.type==='conv2d')h+=numF('lp-f','Filtros',l.filters,'filters',1,256,1,'lp')+numF('lp-k','Tamaño del kernel',l.kernel,'kernel',1,7,1,'lp');
     if(l.type==='maxpool2d')h+=numF('lp-s','Ventana de pooling',l.size,'size',2,4,1,'lp');
-    if(l.type==='flatten')h+='<p class="hint">Aplana la imagen a un vector para las capas densas.</p>';
   }
-  return ed?h:h+'<p class="hint">Tu rol es de solo lectura: puedes explorar, pero no guardar.</p>';
+  return ed?h:h+'<div class="banner warn" style="margin-top:8px">Solo lectura: no puedes guardar cambios.</div>';
 }
 function dvalHTML(v){
-  let h=v.ok?'<div class="banner ok">Arquitectura válida · <b class="mono">'+v.params.toLocaleString('es-PE')+'</b> parámetros entrenables'+(FAMS[U.draft.family].train?'':' · familia documentada: se puede guardar, aún no entrenar')+'</div>':'<div class="banner bad">La arquitectura no es válida:<ul>'+v.errors.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></div>';
-  if(v.rows.length)h+=tbl(['Capa','Forma de salida','#Parámetros','Detalle'],v.rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td class="mono">'+esc(r.shape)+'</td><td class="n mono">'+r.params.toLocaleString('es-PE')+'</td><td class="muted">'+esc(r.det||'')+'</td></tr>'));
-  return h+'<p class="hint" style="margin-top:8px">Vista previa en el navegador. El servicio valida de nuevo al guardar.</p>';
+  return v.ok?'<div class="banner ok">Arquitectura válida · <b class="mono">'+v.params.toLocaleString('es-PE')+'</b> parámetros entrenables'+(FAMS[U.draft.family].train?'':' · solo diseño (no entrenable)')+'</div>':'<div class="banner bad">La arquitectura no es válida:<ul>'+v.errors.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></div>';
+}
+const LROLE={entrada:'Entrada',oculta:'Oculta',salida:'Salida'};
+function detailHTML(v){
+  const d=U.draft,rows=v.rows,sel=selRef(),tot=v.params||0,nf=n=>(n==null?'—':n.toLocaleString('es-PE'));
+  const nH=d.family==='GAN'?(d.cfg.generator||[]).length+' + '+(d.cfg.discriminator||[]).length:(d.cfg.layers||[]).length;
+  const struct='<div class="struct" aria-label="Estructura de la red"><div><b>1</b><span>Entrada</span></div><i aria-hidden="true">→</i><div><b>'+nH+'</b><span>Capas ocultas (N)</span></div><i aria-hidden="true">→</i><div><b>1</b><span>Salida</span></div><div class="tot"><b>'+tot.toLocaleString('es-PE')+'</b><span>Parámetros</span></div></div>';
+  if(!rows.length)return struct;
+  const body=rows.map((r,i)=>{
+    const pc=tot&&r.params?(r.params/tot*100).toFixed(1).replace('.',',')+' %':'—';
+    return '<tr'+(r.ref===sel?' class="selected"':'')+'><td class="n mono">'+(i+1)+'</td><td>'+(r.ref?'<button class="lnk" data-act="selRow" data-ref="'+esc(r.ref)+'">'+esc(r.name)+'</button>':esc(r.name))+(r.group?'<div class="muted" style="font-size:11px">'+esc(r.group)+'</div>':'')+'</td><td><span class="role '+r.role+'">'+LROLE[r.role]+'</span></td><td class="n mono">'+nf(r.units)+'</td><td class="mono">'+esc(r.act||r.det||'—')+'</td><td class="mono">'+esc(r.ins)+'</td><td class="mono">'+esc(r.shape)+'</td><td class="n mono">'+nf(r.w)+'</td><td class="n mono">'+nf(r.b)+'</td><td class="n mono"><b>'+nf(r.params)+'</b></td><td class="n mono">'+pc+'</td></tr>';
+  }).join('');
+  const foot='<tr class="tot"><td></td><td colspan="6"><b>Total</b></td><td class="n mono">'+nf(rows.reduce((a,r)=>a+(r.w||0),0))+'</td><td class="n mono">'+nf(rows.reduce((a,r)=>a+(r.b||0),0))+'</td><td class="n mono"><b>'+nf(tot)+'</b></td><td class="n mono">100 %</td></tr>';
+  return struct+tbl(['#Nº','Capa','Rol','#Neuronas','Activación','Entra','Sale','#Pesos','#Sesgos','#Parámetros','#%'],[body+foot],'detail');
 }
 function refreshCanvas(){
   if(!g('dval'))return;
   const d=U.draft,v=validateArch(d.family,d.cfg,S().maxLayers);
-  g('dval').innerHTML=dvalHTML(v);
+  g('dval').innerHTML=dvalHTML(v);if(g('ddetail'))g('ddetail').innerHTML=detailHTML(v);
   const spec=v.ok?spec3D(d.family,d.cfg,v.rows):null;
-  if(U.arch3d){if(spec)Net3D.show('d3box',spec);}
-  else g('dview').innerHTML=spec?diagram2D(spec):'<p class="hint">Corrige los errores para ver el diagrama.</p>';
+  if(U.arch3d){if(spec){Net3D.show('d3box',spec);Net3D.setSel(selRef());}}
+  else g('dview').innerHTML=spec?diagram2D(spec,selRef()):'';
+}
+function refreshLayers(){if(g('dlayers'))g('dlayers').innerHTML=layersHTML(can('write'));}
+function refreshPanels(){const ed=can('write');refreshLayers();if(g('dprops'))g('dprops').innerHTML=propsHTML(ed);}
+function refreshSel(){
+  refreshPanels();if(!g('dval'))return;
+  const d=U.draft,v=validateArch(d.family,d.cfg,S().maxLayers);
+  if(g('ddetail'))g('ddetail').innerHTML=detailHTML(v);
+  Net3D.setSel(selRef());
+  if(!U.arch3d&&g('dview')){const spec=v.ok?spec3D(d.family,d.cfg,v.rows):null;g('dview').innerHTML=spec?diagram2D(spec,selRef()):'';}
 }
 V.arquitecturas=async()=>{
   if(!U.pid)return needProject('Diseñador de arquitecturas');
   const archs=await svc.listArchs(U.pid);
   if(!U.draft)U.draft={id:null,name:'',family:'Feedforward',cfg:defaultCfg('Feedforward')};
-  const d=U.draft,ed=can('write'),st=curStack(),types=FAMS[d.family].types;
-  const h=head('Diseñador de arquitecturas','Elige la familia, arma las capas y revisa la red en 3D. Las formas de entrada y salida se validan antes de guardar.')
-  +'<section class="panel"><div class="row" style="gap:16px"><div><div class="seg" role="group" aria-label="Familia de red">'+Object.keys(FAMS).map(f=>'<button type="button" data-act="fam" data-f="'+f+'" aria-pressed="'+(d.family===f)+'">'+f+'</button>').join('')+'</div><div class="hint" style="margin:6px 0 0">'+esc(FAMS[d.family].doc)+' '+(FAMS[d.family].train?'<b>Entrenable en esta versión.</b>':'Documentada: se valida y guarda; el entrenamiento se habilita después.')+'</div></div>'
+  const d=U.draft,ed=can('write');
+  const h=head('Diseñador de arquitecturas')
+  +'<section class="panel"><div class="row" style="gap:16px"><div><div class="seg" role="group" aria-label="Familia de red">'+Object.keys(FAMS).map(f=>'<button type="button" data-act="fam" data-f="'+f+'" aria-pressed="'+(d.family===f)+'">'+f+'</button>').join('')+'</div><div style="margin-top:6px"><span class="chip">'+(FAMS[d.family].train?'Entrenable':'Solo diseño')+'</span></div></div>'
   +'<label class="f" for="dname" style="flex:1;min-width:200px">Nombre de la arquitectura<input type="text" id="dname" data-bind="dname" value="'+esc(d.name)+'" maxlength="60" placeholder="Ej. MLP 2-16-8-3"></label>'
   +'<div class="row" style="align-self:flex-end"><button class="btn primary" data-act="saveArch"'+(ed?'':' disabled')+'>Guardar versión</button><button class="btn" data-act="newArch">En blanco</button></div></div></section>'
   +'<div class="designer"><section class="panel"><div class="ph"><h2>Capas</h2></div>'+(d.family==='GAN'?'<div class="seg" style="margin-bottom:8px"><button data-act="side" data-s="generator" aria-pressed="'+(U.side==='generator')+'">Generador</button><button data-act="side" data-s="discriminator" aria-pressed="'+(U.side==='discriminator')+'">Discriminador</button></div>':'')
-  +'<div class="li" aria-current="'+(U.sel<0)+'"><button class="lb" data-act="selLayer" data-i="-1">'+(d.family==='GAN'?'⚙ Dimensiones':'⮕ Entrada / salida')+'</button></div>'
-  +st.map((l,i)=>'<div class="li" aria-current="'+(U.sel===i)+'"><button class="lb" data-act="selLayer" data-i="'+i+'">'+(i+1)+'. '+esc(layerLbl(l))+'</button><button class="btn sm" data-act="mvLayer" data-i="'+i+'" data-d="-1" aria-label="Subir"'+(i===0||!ed?' disabled':'')+'>↑</button><button class="btn sm" data-act="mvLayer" data-i="'+i+'" data-d="1" aria-label="Bajar"'+(i===st.length-1||!ed?' disabled':'')+'>↓</button><button class="btn sm danger" data-act="delLayer" data-i="'+i+'" aria-label="Quitar"'+(ed?'':' disabled')+'>✕</button></div>').join('')
-  +(st.length?'':'<p class="hint">Sin capas ocultas.</p>')+'<div class="row" style="margin-top:8px">'+types.map(t=>'<button class="btn sm" data-act="addLayer" data-t="'+t+'"'+(ed&&st.length<S().maxLayers?'':' disabled')+'>+ '+LNAME[t]+'</button>').join('')+'</div></section>'
+  +'<div id="dlayers">'+layersHTML(ed)+'</div></section>'
   +'<section class="panel" style="min-width:0"><div class="ph"><h2>Lienzo</h2><div class="seg"><button data-act="view3d" data-v="1" aria-pressed="'+U.arch3d+'">3D</button><button data-act="view3d" data-v="0" aria-pressed="'+(!U.arch3d)+'">2D</button></div></div>'
   +'<div id="dview">'+(U.arch3d?'<div class="v3" id="d3box"></div>':'')+'</div><div id="dval" style="margin-top:12px"></div></section>'
   +'<section class="panel"><div class="ph"><h2>Propiedades</h2></div><div id="dprops">'+propsHTML(ed)+'</div></section></div>'
-  +'<section class="panel"><div class="ph"><h2>Versiones guardadas</h2></div>'+(archs.length?tbl(['Nombre','#Versión','Familia','#Parámetros','Creada','Por',''],archs.map(a=>'<tr><td>'+esc(a.name)+'</td><td class="n mono">v'+a.version+'</td><td>'+esc(a.family)+'</td><td class="n mono">'+validateArch(a.family,a.config_json).params.toLocaleString('es-PE')+'</td><td class="mono">'+fmtDT(a.created_at)+'</td><td>'+esc(uname(a.created_by))+'</td><td><button class="btn sm" data-act="openArch" data-id="'+esc(a.id)+'">Abrir</button></td></tr>')):empty('Sin arquitecturas','Arma una red arriba y guárdala: cada guardado crea una versión inmutable.'))+'</section>';
+  +'<section class="panel"><div class="ph"><h2>Detalle de capas</h2></div><div id="ddetail"></div></section>'
+  +'<section class="panel"><div class="ph"><h2>Versiones guardadas</h2></div>'+(archs.length?tbl(['Nombre','#Versión','Familia','#Parámetros','Creada','Por',''],archs.map(a=>'<tr><td>'+esc(a.name)+'</td><td class="n mono">v'+a.version+'</td><td>'+esc(a.family)+'</td><td class="n mono">'+validateArch(a.family,a.config_json).params.toLocaleString('es-PE')+'</td><td class="mono">'+fmtDT(a.created_at)+'</td><td>'+esc(uname(a.created_by))+'</td><td><button class="btn sm" data-act="openArch" data-id="'+esc(a.id)+'">Abrir</button></td></tr>')):empty('Sin arquitecturas'))+'</section>';
   return{h,f:()=>{if(!U.arch3d)g('dview').innerHTML='';refreshCanvas();}};
 };
-let rcT=0;const refreshSoon=()=>{clearTimeout(rcT);rcT=setTimeout(refreshCanvas,120);};
-A.fam=el=>{U.draft.family=el.dataset.f;U.draft.cfg=defaultCfg(el.dataset.f);U.sel=-1;U.side='generator';Net3D.dispose();render();};
-A.side=el=>{U.side=el.dataset.s;U.sel=-1;render();};
-A.selLayer=el=>{U.sel=+el.dataset.i;render();};
-A.addLayer=el=>{if(!can('write'))return;const t=el.dataset.t;curStack().push(Object.assign({type:t},clone(LDEF[t])));U.sel=curStack().length-1;render();};
-A.delLayer=el=>{if(!can('write'))return;curStack().splice(+el.dataset.i,1);U.sel=-1;render();};
-A.mvLayer=el=>{if(!can('write'))return;const s=curStack(),i=+el.dataset.i,j=i+(+el.dataset.d);if(j<0||j>=s.length)return;[s[i],s[j]]=[s[j],s[i]];U.sel=j;render();};
+let rcT=0;const refreshSoon=()=>{clearTimeout(rcT);rcT=setTimeout(()=>{refreshLayers();refreshCanvas();},120);};
+A.fam=el=>{U.draft.family=el.dataset.f;U.draft.cfg=defaultCfg(el.dataset.f);U.sel='in';U.side='generator';Net3D.dispose();render();};
+A.side=el=>{U.side=el.dataset.s;U.sel='in';render();};
+A.selLayer=el=>{const i=el.dataset.i;U.sel=(i==='in'||i==='out')?i:+i;refreshSel();};
+A.selRow=el=>{const m=/^(?:([gd]):)?(in|out|h(\d+))$/.exec(el.dataset.ref||'');if(!m)return;
+  if(m[1]){const sd=m[1]==='g'?'generator':'discriminator';if(U.side!==sd){U.side=sd;U.sel=m[2]==='in'||m[2]==='out'?m[2]:+m[3];render();return;}}
+  U.sel=m[2]==='in'||m[2]==='out'?m[2]:+m[3];refreshSel();};
+A.addLayer=el=>{if(!can('write'))return;const t=el.dataset.t;curStack().push(Object.assign({type:t},clone(LDEF[t])));U.sel=curStack().length-1;refreshPanels();refreshCanvas();};
+A.delLayer=el=>{if(!can('write'))return;curStack().splice(+el.dataset.i,1);U.sel='in';refreshPanels();refreshCanvas();};
+A.mvLayer=el=>{if(!can('write'))return;const s=curStack(),i=+el.dataset.i,j=i+(+el.dataset.d);if(j<0||j>=s.length)return;[s[i],s[j]]=[s[j],s[i]];U.sel=j;refreshPanels();refreshCanvas();};
 A.view3d=el=>{U.arch3d=el.dataset.v==='1';if(!U.arch3d)Net3D.dispose();render();};
-A.newArch=()=>{U.draft={id:null,name:'',family:'Feedforward',cfg:defaultCfg('Feedforward')};U.sel=-1;Net3D.dispose();render();};
-A.openArch=el=>guard(async()=>{const a=(await svc.listArchs(U.pid)).find(x=>x.id===el.dataset.id);if(a){U.draft={id:a.id,name:a.name,family:a.family,cfg:clone(a.config_json)};U.sel=-1;setFlash('«'+a.name+'» v'+a.version+' cargada. Al guardar se crea la versión '+(a.version+1)+'.');render();}});
+A.newArch=()=>{U.draft={id:null,name:'',family:'Feedforward',cfg:defaultCfg('Feedforward')};U.sel='in';Net3D.dispose();render();};
+A.openArch=el=>guard(async()=>{const a=(await svc.listArchs(U.pid)).find(x=>x.id===el.dataset.id);if(a){U.draft={id:a.id,name:a.name,family:a.family,cfg:clone(a.config_json)};U.sel='in';setFlash('«'+a.name+'» v'+a.version+' cargada. Al guardar se crea la versión '+(a.version+1)+'.');render();}});
 A.saveArch=()=>guard(async()=>{const d=U.draft,r=await svc.createArch(U.pid,{name:d.name,family:d.family,config:d.cfg});setFlash('Arquitectura guardada como versión '+r.version+' ('+r.params.toLocaleString('es-PE')+' parámetros).');render();});
 B.dname=el=>{U.draft.name=el.value;};
-B.lp=(el,ev)=>{const l=curStack()[U.sel];if(!l||!can('write'))return;const k=el.dataset.k;l[k]=k==='act'?el.value:+el.value;if(ev==='change'||el.tagName==='SELECT')render();else refreshSoon();};
+B.lp=(el,ev)=>{const l=curStack()[selKey()];if(typeof selKey()!=='number'||!l||!can('write'))return;const k=el.dataset.k;l[k]=k==='act'?el.value:+el.value;if(ev==='change'||el.tagName==='SELECT'){refreshLayers();refreshCanvas();}else refreshSoon();};
 B.gp=(el,ev)=>{if(!can('write'))return;const c=U.draft.cfg,k=el.dataset.k,v=+el.value;
   if(k==='latent')c.latent_dim=v;else if(k==='data')c.data_dim=v;else if(k==='out')c.out=v;else if(/^in\d$/.test(k))c.input[+k[2]]=v;
-  if(ev==='change')render();else refreshSoon();};
+  if(ev==='change'){refreshLayers();refreshCanvas();}else refreshSoon();};
 
 /* ===== M05 Datasets ===== */
 V.datasets=async()=>{
@@ -1372,7 +1502,7 @@ V.datasets=async()=>{
   +(ed?'<section class="panel"><div class="ph"><h2>Registrar dataset</h2></div><form data-form="newDataset"><div class="fields"><label class="f" for="ds-name">Nombre<input type="text" id="ds-name" name="name" required maxlength="60"></label><label class="f" for="ds-src">Origen<select id="ds-src" name="source" data-bind="dsrc"><option value="csv">Archivo CSV</option><option value="generado">Generado (ejemplos)</option></select></label><label class="f" for="ds-tr">Entrenamiento %<input type="number" id="ds-tr" name="tr" value="70" min="50" max="90"></label><label class="f" for="ds-va">Validación %<input type="number" id="ds-va" name="va" value="15" min="5" max="30"></label></div>'
   +'<div id="ds-csv"><label class="f" for="ds-file">Archivo CSV (.csv o .txt, máximo '+S().maxUploadKB+' KB)<input type="file" id="ds-file" accept=".csv,.txt,text/csv,text/plain" data-bind="dscsv"></label><div id="csvrep" style="margin-top:8px"></div></div>'
   +'<div id="ds-gen" hidden><div class="fields"><label class="f" for="ds-kind">Tipo<select id="ds-kind" name="kind">'+Object.keys(GEN).map(k=>'<option value="'+k+'">'+GEN[k][0]+'</option>').join('')+'</select></label><label class="f" for="ds-n">Muestras<input type="number" id="ds-n" name="n" value="400" min="60" max="2000"></label><label class="f" for="ds-noise">Ruido (0–0.4)<input type="number" id="ds-noise" name="noise" value="0.1" min="0" max="0.4" step="0.02"></label></div></div>'
-  +'<label class="f" for="ds-desc" style="margin:8px 0 12px">Descripción<textarea id="ds-desc" name="description" maxlength="300"></textarea></label><p class="hint">Si el nombre ya existe en el proyecto, se crea una nueva versión y la anterior se conserva.</p><button class="btn primary" type="submit">Registrar dataset</button></form></section>':'<div class="banner warn">Tu rol es de solo lectura: puedes ver los datasets, pero no registrarlos.</div>')
+  +'<label class="f" for="ds-desc" style="margin:8px 0 12px">Descripción<textarea id="ds-desc" name="description" maxlength="300"></textarea></label><button class="btn primary" type="submit">Registrar dataset</button></form></section>':'<div class="banner warn">Tu rol es de solo lectura: puedes ver los datasets, pero no registrarlos.</div>')
   +'<section class="panel"><div class="ph"><h2>Datasets del proyecto</h2></div>'+(ds.length?tbl(['Nombre','#Versión','Origen','#Filas','#Variables','Clases','Separación','Creado',''],ds.map(d=>{const m=d.metadata_json;return '<tr><td>'+esc(d.name)+(m.description?'<div class="muted" style="font-size:12px">'+esc(m.description.slice(0,70))+'</div>':'')+'</td><td class="n mono">v'+d.version+'</td><td>'+(m.source==='csv'?'CSV · '+esc(m.fileName||''):'Generado · '+esc(GEN[m.kind]?GEN[m.kind][0]:''))+'</td><td class="n">'+m.rows+'</td><td class="n">'+m.nFeat+'</td><td>'+m.classes.length+'</td><td class="mono">'+m.split.tr+'/'+m.split.va+'/'+m.split.te+'</td><td class="mono">'+fmtDT(d.created_at)+'</td><td><div class="row"><button class="btn sm" data-act="dsView" data-id="'+esc(d.id)+'">Ver</button>'+(ed?(U.confirm===d.id?'<button class="btn sm danger" data-act="dsDel" data-id="'+esc(d.id)+'">Confirmar</button>':'<button class="btn sm" data-act="dsDel" data-id="'+esc(d.id)+'">Eliminar</button>'):'')+'</div></td></tr>';}))
    :empty('Sin datasets','Registra un CSV o genera un ejemplo para poder entrenar.'))+'</section>'+prev;
   return{h};
@@ -1432,7 +1562,7 @@ function monitorHTML(d){
   const cur=j.status==='QUEUED'?0:j.status==='PREPARING'?1:j.status==='RUNNING'?2:3,fin=TERMINAL.includes(j.status)?j.status:'COMPLETED';
   const steps=['QUEUED','PREPARING','RUNNING',fin];
   return '<div class="ph"><h2>'+esc(j.no)+(j.label?' · '+esc(j.label):'')+'</h2>'+pill(j.status)+'</div><div class="step" aria-label="Ciclo de vida del trabajo">'+steps.map((x,i)=>'<span class="'+(i<cur?'done':i===cur?'on':'')+'">'+esc(STATE_ES[x])+'</span>').join('')+'</div>'
-  +(j.state_reason?'<p class="hint">'+esc(j.state_reason)+'</p>':'')+(act&&j.cancel_requested?'<div class="banner warn">Cancelación solicitada: el worker la confirmará al terminar la época en curso.</div>':'')
+  +(j.state_reason?'<p class="muted">'+esc(j.state_reason)+'</p>':'')+(act&&j.cancel_requested?'<div class="banner warn">Cancelación solicitada: el worker la confirmará al terminar la época en curso.</div>':'')
   +'<div class="row" style="margin-bottom:6px"><div style="flex:1;min-width:120px">'+bar(j.progress)+'</div><span class="mono">'+j.progress+'% · época '+(L.epoch||0)+' / '+P.epochs+'</span></div>'
   +'<div class="tiles" style="margin:10px 0"><div class="tile"><span>Pérdida</span><b>'+(L.loss!=null?L.loss.toFixed(4):'—')+'</b></div><div class="tile"><span>Exactitud</span><b>'+pct(L.acc)+'</b></div><div class="tile"><span>Pérdida val.</span><b>'+(L.val_loss!=null?L.val_loss.toFixed(4):'—')+'</b></div><div class="tile"><span>Exactitud val.</span><b>'+pct(L.val_acc)+'</b></div></div>'
   +chartsHTML+'<div class="row" style="margin:10px 0">'+(act&&can('cancel')&&!j.cancel_requested?'<button class="btn danger" data-act="cancelJob" data-id="'+esc(j.id)+'">Cancelar entrenamiento</button>':'')+((j.status==='FAILED'||j.status==='CANCELLED')&&can('write')?'<button class="btn" data-act="retry" data-id="'+esc(j.id)+'">Reintentar</button>':'')+(j.status==='COMPLETED'?'<button class="btn" data-act="nav" data-v="evaluacion">Ver evaluación</button>':'')+'</div>'
@@ -1455,14 +1585,14 @@ V.entrenamientos=async()=>{
   if(!U.jobSel||!jobs.some(j=>j.id===U.jobSel))U.jobSel=jobs.length?jobs[0].id:null;
   const ed=can('write'),role=U.proj?U.proj.role:'viewer';
   const form=ed?'<section class="panel"><div class="ph"><h2>Nuevo entrenamiento</h2><span class="muted" style="font-size:12px">Prioridad en la cola por rol: '+(role==='admin'?'alta':role==='owner'?'media':'normal')+'</span></div>'
-   +(archs.length&&dss.length?'<form data-form="newJob"><div class="fields"><label class="f" for="tj-a">Arquitectura<select id="tj-a" name="a">'+archs.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.name)+' v'+a.version+' · '+a.family+(FAMS[a.family].train?'':' (no entrenable aún)')+'</option>').join('')+'</select></label><label class="f" for="tj-d">Dataset<select id="tj-d" name="d">'+dss.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+' v'+d.version+' · '+d.metadata_json.rows+' filas</option>').join('')+'</select></label><label class="f" for="tj-o">Optimizador<select id="tj-o" name="opt">'+Object.keys(OPTS).map(k=>'<option value="'+k+'">'+OPTS[k]+'</option>').join('')+'</select></label><label class="f" for="tj-lr">Tasa de aprendizaje<select id="tj-lr" name="lr">'+[0.1,0.03,0.01,0.003,0.001].map(v=>'<option'+(v===0.01?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="f" for="tj-e">Épocas<input type="number" id="tj-e" name="epochs" value="80" min="1" max="'+S().maxEpochs+'"></label><label class="f" for="tj-b">Tamaño de lote<input type="number" id="tj-b" name="batch" value="32" min="1" max="512"></label><label class="f" for="tj-s">Semilla<input type="number" id="tj-s" name="seed" value="42" min="0" max="999999"></label><label class="f" for="tj-l">Etiqueta (opcional)<input type="text" id="tj-l" name="label" maxlength="60"></label></div><div class="row"><button class="btn primary" type="submit">Validar y encolar</button><span class="hint" style="margin:0">El servicio valida arquitectura, dataset y límites antes de encolar.</span></div></form>'
+   +(archs.length&&dss.length?'<form data-form="newJob"><div class="fields"><label class="f" for="tj-a">Arquitectura<select id="tj-a" name="a">'+archs.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.name)+' v'+a.version+' · '+a.family+(FAMS[a.family].train?'':' (no entrenable aún)')+'</option>').join('')+'</select></label><label class="f" for="tj-d">Dataset<select id="tj-d" name="d">'+dss.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+' v'+d.version+' · '+d.metadata_json.rows+' filas</option>').join('')+'</select></label><label class="f" for="tj-o">Optimizador<select id="tj-o" name="opt">'+Object.keys(OPTS).map(k=>'<option value="'+k+'">'+OPTS[k]+'</option>').join('')+'</select></label><label class="f" for="tj-lr">Tasa de aprendizaje<select id="tj-lr" name="lr">'+[0.1,0.03,0.01,0.003,0.001].map(v=>'<option'+(v===0.01?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label class="f" for="tj-e">Épocas<input type="number" id="tj-e" name="epochs" value="80" min="1" max="'+S().maxEpochs+'"></label><label class="f" for="tj-b">Tamaño de lote<input type="number" id="tj-b" name="batch" value="32" min="1" max="512"></label><label class="f" for="tj-s">Semilla<input type="number" id="tj-s" name="seed" value="42" min="0" max="999999"></label><label class="f" for="tj-l">Etiqueta (opcional)<input type="text" id="tj-l" name="label" maxlength="60"></label></div><div class="row"><button class="btn primary" type="submit">Validar y encolar</button></div></form>'
      :empty('Faltan insumos','Necesitas al menos una arquitectura (M04) y un dataset (M05) en este proyecto.'))+'</section>'
    :'<div class="banner warn">Tu rol es de solo lectura: puedes seguir los entrenamientos, pero no iniciarlos ni cancelarlos.</div>';
   const jsel=jobs.find(j=>j.id===U.jobSel),d=jsel?await svc.getJob(jsel.id):null;
   const h=head('Entrenamientos','Cola, estado y métricas por época. El progreso se actualiza sin recargar la pantalla.','<span class="chip'+(bus.rt?'':' off')+'"><span class="d"></span>'+(bus.rt?'Tiempo real conectado':'Sin conexión')+'</span>'+(bus.rt?'<button class="btn sm" data-act="rtOff">Simular desconexión</button>':'<button class="btn sm primary" data-act="rtOn">Reconectar</button>'))
   +(bus.rt?'':'<div class="banner warn">La conexión en tiempo real está cortada: la pantalla no se actualiza. Al reconectar se recupera el estado consultando el servicio.</div>')+form
   +'<section class="panel"><div class="ph"><h2>Trabajos</h2></div><div id="jobsBody">'+(jobs.length?tbl(['Entrenamiento','Arquitectura','Dataset','Estado','Progreso','#Época','#Exact. val.','Inicio','Duración',''],[jobsRows(jobs)]):empty('Sin entrenamientos','Aquí aparecerán los trabajos en cola, en ejecución y terminados.'))+'</div></section>'
-  +'<div class="g2"><section class="panel" id="monitor">'+(d?monitorHTML(d):empty('Sin trabajo seleccionado','Elige un entrenamiento para ver su estado.'))+'</section><section class="panel"><div class="ph"><h2>Red en 3D</h2></div><p class="hint">'+(d?'Estructura de '+esc(jsel.arch)+'. Las conexiones se colorean con los pesos mientras entrena.':'Selecciona un trabajo para ver su red.')+'</p><div class="v3" id="tr3d"></div></section></div>';
+  +'<div class="g2"><section class="panel" id="monitor">'+(d?monitorHTML(d):empty('Sin trabajo seleccionado','Elige un entrenamiento para ver su estado.'))+'</section><section class="panel"><div class="ph"><h2>Red en 3D</h2></div><div class="v3" id="tr3d"></div></section></div>';
   LIVE=liveTraining;
   return{h,f:()=>{if(d){drawJobCharts(d.series,d.job.params_json.epochs);const sn=d.job.snapshot_json.architecture,sp=spec3DFromArch(sn.family,sn.config);if(sp){Net3D.show('tr3d',sp);const w=jobWeights(d.job.id);if(w)Net3D.setWeights(w);}}else g('tr3d').innerHTML='';}};
 };
@@ -1493,9 +1623,9 @@ V.evaluacion=async()=>{
     h+='<div class="tiles"><div class="tile"><span>Exact. entrenamiento</span><b>'+pct(r.trAcc)+'</b></div><div class="tile"><span>Exact. validación</span><b>'+pct(r.vaAcc)+'</b></div><div class="tile"><span>Exact. prueba</span><b>'+pct(r.teAcc)+'</b></div><div class="tile"><span>Pérdida prueba</span><b>'+r.teLoss.toFixed(3)+'</b></div></div>'
     +(gap>0.08?'<div class="banner warn" style="margin-top:10px">Señal de sobreajuste: entrenamiento supera a prueba por '+(gap*100).toFixed(1)+' puntos.</div>':'')
     +'<h3 style="margin:12px 0 6px">Matriz de confusión (datos de prueba)</h3><div class="scroll"><table class="cm" style="border-collapse:collapse"><tr><th>Real \\ Predicho</th>'+r.classes.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+r.cm.map((row,i)=>{const mx=Math.max(1,...r.cm.flat());return '<tr><th>'+esc(r.classes[i])+'</th>'+row.map((v,k)=>'<td style="background:color-mix(in srgb,var(--'+(i===k?'accent':'bad')+') '+Math.round(v/mx*(i===k?60:45))+'%,transparent)">'+v+'</td>').join('')+'</tr>';}).join('')+'</table></div>';
-  }else h+='<p class="hint">Este trabajo se detuvo antes de la evaluación final.</p>';
+  }else h+='<div class="banner warn">Este trabajo se detuvo antes de la evaluación final.</div>';
   h+='<h3 style="margin:14px 0 6px">Curvas por época</h3>'+chartsHTML+'</section>'
-  +'<section class="panel"><div class="ph"><h2>Red entrenada en 3D</h2></div><p class="hint">Azul: peso positivo · naranja: peso negativo · más intenso: mayor magnitud.</p><div class="v3" id="ev3d"></div>'
+  +'<section class="panel"><div class="ph"><h2>Red entrenada en 3D</h2></div><p class="muted" style="font-size:12px">Azul: peso positivo · naranja: peso negativo.</p><div class="v3" id="ev3d"></div>'
   +'<h3 style="margin:14px 0 6px">Limitaciones y observaciones</h3>'+(can('write')?'<form data-form="notes" data-id="'+esc(fj.id)+'"><textarea id="ev-notes" name="notes" maxlength="1500" aria-label="Limitaciones y observaciones">'+esc(fj.notes)+'</textarea><div class="row" style="margin-top:8px"><button class="btn" type="submit">Guardar observaciones</button></div></form>':'<p>'+esc(fj.notes||'Sin observaciones.')+'</p>')+'</section></div>';
   return{h,f:()=>{
     drawJobCharts(d.series,d.job.params_json.epochs);
@@ -1551,11 +1681,11 @@ function reportData(kind,jobs){
     const as=DB.architectures.filter(x=>x.project_id===p.id).sort((a,b)=>b.created_at-a.created_at),rows=[['arquitectura','version','familia','capa','forma_salida','parametros']];
     let html='';
     as.forEach(a=>{const v=validateArch(a.family,a.config_json);v.rows.forEach(r=>rows.push([a.name,a.version,a.family,r.name,r.shape,r.params]));html+='<h3 style="margin:12px 0 6px">'+esc(a.name)+' v'+a.version+' · '+esc(a.family)+' · '+v.params.toLocaleString('es-PE')+' parámetros</h3>'+tbl(['Capa','Forma','#Parámetros'],v.rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td class="mono">'+esc(r.shape)+'</td><td class="n mono">'+r.params+'</td></tr>'));});
-    return{html:html||'<p class="hint">Sin arquitecturas.</p>',csv:csv(rows),name:'resumen_arquitectura.csv'};
+    return{html:html||'<p class="muted">Sin arquitecturas.</p>',csv:csv(rows),name:'resumen_arquitectura.csv'};
   }
   const rows=[['entrenamiento','fecha','duracion_s','estado','arquitectura','dataset','optimizador','tasa_aprendizaje','epocas','lote','semilla','exactitud_val','exactitud_prueba']];
   jobs.forEach(j=>{const P=j.params_json,r=j.result_json;rows.push([j.no,new Date(j.created_at).toISOString(),j.dur!=null?Math.round(j.dur/1000):'',j.status,j.arch,j.dataset,P.optimizer,P.lr,P.epochs,P.batch,P.seed,(j.last_json&&j.last_json.val_acc!=null)?j.last_json.val_acc.toFixed(4):'',r?r.teAcc.toFixed(4):'']);});
-  return{html:jobs.length?tbl(rows[0].map(h=>h.replace(/_/g,' ')),rows.slice(1).map(r=>'<tr>'+r.map(c=>'<td class="mono">'+esc(c)+'</td>').join('')+'</tr>')):'<p class="hint">Sin entrenamientos.</p>',csv:csv(rows),name:'historial_entrenamiento.csv'};
+  return{html:jobs.length?tbl(rows[0].map(h=>h.replace(/_/g,' ')),rows.slice(1).map(r=>'<tr>'+r.map(c=>'<td class="mono">'+esc(c)+'</td>').join('')+'</tr>')):'<p class="muted">Sin entrenamientos.</p>',csv:csv(rows),name:'historial_entrenamiento.csv'};
 }
 V.reportes=async()=>{
   if(!U.pid)return needProject('Reportes');
@@ -1576,7 +1706,7 @@ A.repExp=el=>guard(async()=>{
 });
 
 /* ===== M10 Administración y seguridad ===== */
-const ATABS=[['usuarios','Usuarios y roles'],['auditoria','Auditoría'],['sistema','Sistema'],['pruebas','Pruebas']];
+const ATABS=[['usuarios','Usuarios y roles'],['auditoria','Auditoría'],['pruebas','Pruebas']];
 const LIMLAB={maxConcurrent:'Entrenamientos simultáneos',maxEpochs:'Épocas máximas',maxParams:'Parámetros máximos por red',maxLayers:'Capas máximas',maxJobSeconds:'Duración máxima (s)',memoryMB:'Memoria máxima (MB)',cpuPauseMs:'CPU: pausa entre épocas (ms)',maxUploadKB:'Tamaño máximo de CSV (KB)',maxDatasetRows:'Filas máximas por dataset',ratePerMin:'Entrenamientos por minuto y usuario',maxActiveJobsPerProject:'Trabajos activos por proyecto',maxDatasetsPerProject:'Datasets por proyecto',retentionDays:'Retención (días)',quotaKB:'Cuota del almacén de objetos (KB)'};
 V.admin=async()=>{
   await svc.listUsers();
@@ -1599,15 +1729,10 @@ V.admin=async()=>{
     const ev=DB.audit_events.filter(e=>(!act||e.action===act)&&(!q||(e.action+' '+uname(e.actor_id)+' '+JSON.stringify(e.metadata_json)).toLowerCase().includes(q))).slice(0,300);
     body='<section class="panel"><div class="ph"><h2>Auditoría</h2><span class="muted" style="font-size:12px">'+DB.audit_events.length+' eventos</span></div><div class="fields"><label class="f" for="aq">Buscar<input type="search" id="aq" data-bind="aq" value="'+esc(U.aq||'')+'"></label><label class="f" for="aa">Acción<select id="aa" data-bind="aa"><option value="">Todas</option>'+acts.map(a=>'<option'+(a===act?' selected':'')+'>'+esc(a)+'</option>').join('')+'</select></label></div>'
     +tbl(['Fecha','Actor','Acción','Proyecto','Detalle'],ev.map(e=>{const p=DB.projects.find(x=>x.id===e.project_id);return '<tr><td class="mono">'+fmtDT(e.created_at)+'</td><td>'+esc(uname(e.actor_id))+'</td><td class="mono">'+esc(e.action)+'</td><td>'+esc(p?p.name:'—')+'</td><td class="mono" style="font-size:11px">'+esc(JSON.stringify(e.metadata_json).slice(0,110))+'</td></tr>';}))+'</section>';
-  }else if(t==='sistema'){
-    let be='—',tv='no cargado';if(typeof window.tf!=='undefined'){tv='v'+((window.tf.version&&window.tf.version.tfjs)||'?');try{be=window.tf.getBackend();}catch(e){}}
-    body='<div class="g2"><section class="panel"><div class="ph"><h2>Salud del sistema</h2></div>'+tbl(['Componente','Estado'],[['Almacén de tablas CSV','En memoria · '+usageKB()+' / '+S().quotaKB+' KB de objetos'],['Persistencia local','Copia en el navegador; la copia durable son los CSV'],['TensorFlow.js',tv+' · backend '+be],['Visor 3D',window.THREE?'Three.js r'+window.THREE.REVISION:'no cargado'],['Worker de entrenamiento','Hilo principal · '+DB.training_jobs.filter(j=>j.status==='RUNNING'||j.status==='PREPARING').length+' activo(s) · cola '+DB.training_jobs.filter(j=>j.status==='QUEUED').length],['Canal de eventos',bus.rt?'Pub/sub en memoria conectado':'Desconectado (simulado)'],['Secretos','Ninguno en el cliente · los registros omiten datos sensibles']].map(r=>'<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>'))+'</section>'
-    +'<section class="panel"><div class="ph"><h2>Retención</h2></div><p class="hint">Elimina eventos de auditoría y métricas con más de '+S().retentionDays+' días.</p><button class="btn" data-act="retention">Aplicar retención ahora</button></section></div>'
-    +'<section class="panel"><div class="ph"><h2>Consola de la API</h2><span class="muted" style="font-size:12px">últimas '+API_LOG.length+' llamadas · sin cuerpos ni datos sensibles</span></div>'+tbl(['Hora','Método','Ruta','#Estado','#ms','Usuario'],API_LOG.slice(0,40).map(l=>'<tr><td class="mono">'+new Date(l.t).toLocaleTimeString('es-PE',{hour12:false})+'</td><td class="mono">'+l.method+'</td><td class="mono" style="font-size:11px">'+esc(l.path)+'</td><td class="n mono" style="color:var(--'+(l.st<400?'ok':'bad')+')">'+l.st+'</td><td class="n mono">'+l.ms+'</td><td>'+esc(uname(l.u))+'</td></tr>'))+'</section>';
   }else{
     const busy=DB.training_jobs.some(isActive);
-    body='<section class="panel"><div class="ph"><h2>Pruebas automáticas</h2><button class="btn primary" data-act="runTests"'+(busy?' disabled':'')+'>Ejecutar pruebas</button></div><p class="hint">Unitarias (validación de arquitecturas, estados, permisos, CSV) e integración del servicio con las tablas, sobre una copia de los datos de ejemplo: no tocan tus datos.'+(busy?' Espera a que termine el entrenamiento activo.':'')+'</p>'
-    +(U.tests?tbl(['Resultado','Prueba','Detalle'],U.tests.map(r=>'<tr><td><span class="pill '+(r.ok?'COMPLETED':'FAILED')+'">'+(r.ok?'Pasa':'Falla')+'</span></td><td>'+esc(r.name)+'</td><td class="muted">'+esc(r.msg||'')+'</td></tr>'))+'<p class="hint" style="margin-top:8px">'+U.tests.filter(r=>r.ok).length+' de '+U.tests.length+' pruebas pasan.</p>':'')+'</section>';
+    body='<section class="panel"><div class="ph"><h2>Pruebas automáticas</h2><button class="btn primary" data-act="runTests"'+(busy?' disabled':'')+'>Ejecutar pruebas</button></div>'+(busy?'<p class="muted">Espera a que termine el entrenamiento activo.</p>':'')
+    +(U.tests?tbl(['Resultado','Prueba','Detalle'],U.tests.map(r=>'<tr><td><span class="pill '+(r.ok?'COMPLETED':'FAILED')+'">'+(r.ok?'Pasa':'Falla')+'</span></td><td>'+esc(r.name)+'</td><td class="muted">'+esc(r.msg||'')+'</td></tr>'))+'<p class="muted" style="margin-top:8px">'+U.tests.filter(r=>r.ok).length+' de '+U.tests.length+' pruebas pasan.</p>':'')+'</section>';
   }
   return{h:head('Administración y seguridad','Usuarios y roles, auditoría, estado del sistema y pruebas. Los CSV y los límites están en Configuración.')+tabs+body};
 };
@@ -1619,21 +1744,22 @@ V.config=async()=>{
   const tabs='<div class="tabs" role="tablist">'+tabs0.map(x=>'<button class="tab" role="tab" aria-selected="'+(t===x[0])+'" data-act="cfgTab" data-t="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
   let body='';
   if(t==='importar'){
-    body='<section class="panel"><div class="ph"><h2>Cargar tablas</h2></div><p class="hint">Primero ingresa con tu usuario; aquí cargas tus archivos CSV (users.csv, projects.csv, …, o un conjunto de ellos). Reemplaza las tablas cuyos archivos selecciones. Se valida el encabezado de cada una y la integridad entre ellas.</p><div class="row"><input type="file" id="csvImport" accept=".csv,text/csv" multiple style="max-width:380px" aria-label="Archivos CSV de tablas"><button class="btn primary" data-act="importCsv2">Cargar tablas</button></div>'+(U.imp?'<div class="banner '+U.imp.k+'" style="margin-top:12px">'+esc(U.imp.m)+(U.imp.d&&U.imp.d.length?'<ul>'+U.imp.d.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>':'')+'</section>'
-    +'<section class="panel"><div class="ph"><h2>Datos de ejemplo</h2></div><p class="hint">Restablece las tablas a los datos iniciales (3 usuarios, 2 proyectos). Se pierde lo que no hayas exportado.</p>'+(U.confirm==='reset'?'<button class="btn danger" data-act="resetData">Confirmar restablecimiento</button>':'<button class="btn" data-act="resetData">Restablecer</button>')+'</section>';
+    body='<section class="panel"><div class="ph"><h2>Cargar tablas</h2></div><div class="row"><input type="file" id="csvImport" accept=".csv,text/csv" multiple style="max-width:380px" aria-label="Archivos CSV de tablas"><button class="btn primary" data-act="importCsv2">Cargar tablas</button></div>'+(U.imp?'<div class="banner '+U.imp.k+'" style="margin-top:12px">'+esc(U.imp.m)+(U.imp.d&&U.imp.d.length?'<ul>'+U.imp.d.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>':'')+'</section>'
+    +'<section class="panel"><div class="ph"><h2>Datos de ejemplo</h2></div>'+(U.confirm==='reset'?'<button class="btn danger" data-act="resetData">Confirmar restablecimiento</button>':'<button class="btn" data-act="resetData">Restablecer</button>')+'</section>';
   }else if(t==='exportar'){
-    body='<section class="panel"><div class="ph"><h2>Tablas CSV</h2><div class="row"><button class="btn primary" data-act="exportAll">Descargar todas</button></div></div><p class="hint">No hay base de datos: cada entidad es un archivo CSV. Los datos viven en este navegador hasta que los descargues; vuelve a cargarlos en la pestaña «Importar CSV».'+(isDirty()?' <b style="color:var(--warn)">Hay cambios sin exportar.</b>':'')+'</p>'
+    body='<section class="panel"><div class="ph"><h2>Tablas CSV</h2><div class="row"><button class="btn primary" data-act="exportAll">Descargar todas</button></div></div>'+(isDirty()?'<p class="muted"><b style="color:var(--warn)">Hay cambios sin exportar.</b></p>':'')
     +tbl(['Archivo','#Filas','#Tamaño (KB)','Contenido',''],Object.keys(TABLES).map(n=>'<tr><td class="mono">'+n+'.csv</td><td class="n">'+tableCount(n)+'</td><td class="n">'+(tableToCSV(n).length/1024).toFixed(1)+'</td><td class="muted">'+esc(TABLES[n].join(', ').slice(0,70))+'…</td><td><div class="row"><button class="btn sm" data-act="tblSave" data-n="'+n+'">Descargar</button><button class="btn sm" data-act="tblCopy" data-n="'+n+'">Copiar</button></div></td></tr>'))+'</section>'
     +(U.tblTxt?'<section class="panel"><div class="ph"><h2>'+esc(U.tblTxt.n)+'.csv</h2><button class="btn sm" data-act="copy" data-t="tbltxt">Copiar</button></div><textarea id="tbltxt" readonly style="min-height:160px;font-family:var(--f-mono);font-size:12px">'+esc(U.tblTxt.text)+'</textarea></section>':'');
   }else if(t==='limites'){
-    body='<section class="panel"><div class="ph"><h2>Límites de recursos</h2></div><form data-form="settings"><div class="fields">'+Object.keys(LIMLAB).map(k=>'<label class="f" for="st-'+k+'">'+LIMLAB[k]+'<input type="number" id="st-'+k+'" name="'+k+'" value="'+S()[k]+'" min="'+LIMITS[k][0]+'" max="'+LIMITS[k][1]+'"></label>').join('')+'<label class="f" for="st-backend">GPU / CPU<select id="st-backend" name="backend"><option value="cpu"'+(S().backend==='cpu'?' selected':'')+'>CPU (por defecto)</option><option value="webgl"'+(S().backend==='webgl'?' selected':'')+'>GPU (WebGL)</option></select></label></div><button class="btn primary" type="submit">Guardar límites</button></form></section>';
+    body='<section class="panel"><div class="ph"><h2>Límites de recursos</h2></div><form data-form="settings"><div class="fields">'+Object.keys(LIMLAB).map(k=>'<label class="f" for="st-'+k+'">'+LIMLAB[k]+'<input type="number" id="st-'+k+'" name="'+k+'" value="'+S()[k]+'" min="'+LIMITS[k][0]+'" max="'+LIMITS[k][1]+'"></label>').join('')+'<label class="f" for="st-backend">GPU / CPU<select id="st-backend" name="backend"><option value="cpu"'+(S().backend==='cpu'?' selected':'')+'>CPU (por defecto)</option><option value="webgl"'+(S().backend==='webgl'?' selected':'')+'>GPU (WebGL)</option></select></label></div><button class="btn primary" type="submit">Guardar límites</button></form></section>'
+    +'<section class="panel"><div class="ph"><h2>Retención</h2></div><button class="btn" data-act="retention">Aplicar retención ahora ('+S().retentionDays+' días)</button></section>';
   }else{
     body='<section class="panel"><div class="ph"><h2>Mi cuenta</h2></div>'+tbl(['Dato','Valor'],[['Usuario','<span class="mono">'+esc(u.username||'—')+'</span>'],['Nombre',esc(u.display_name)],['Correo',esc(u.email)],['Rol global',u.role==='admin'?'Administrador':'Usuario']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'))+'</section>'
     +'<section class="panel"><div class="ph"><h2>Cambiar contraseña</h2></div><form data-form="chpw" autocomplete="off"><div class="fields">'
     +'<label class="f" for="pw-o">Contraseña actual<input type="password" id="pw-o" name="old" autocomplete="current-password" required maxlength="128"></label>'
     +'<label class="f" for="pw-n">Nueva contraseña (mín. 8)<input type="password" id="pw-n" name="nw" autocomplete="new-password" required minlength="8" maxlength="128"></label>'
     +'<label class="f" for="pw-r">Repite la nueva<input type="password" id="pw-r" name="rp" autocomplete="new-password" required minlength="8" maxlength="128"></label></div>'
-    +'<button class="btn primary" type="submit">Cambiar contraseña</button></form><p class="hint" style="margin-top:8px">La contraseña se guarda solo como hash PBKDF2 con sal en users.csv; nunca en texto claro.</p></section>';
+    +'<button class="btn primary" type="submit">Cambiar contraseña</button></form></section>';
   }
   return{h:head('Configuración','Importa y exporta las tablas CSV, ajusta los límites de recursos y administra tu cuenta.')+tabs+body};
 };
@@ -1662,10 +1788,11 @@ B.aq=el=>{U.aq=el.value;clearTimeout(qt_);qt_=setTimeout(()=>{render().then(()=>
 B.aa=el=>{U.aa=el.value;render();};
 
 /* ===== Pruebas automáticas ===== */
+const TPW='Clave-de-prueba-1';
 async function sandbox(user,fn){
   const sv={DB,SES,NL:NOLOG,NP:NOPERSIST,NS:NOSCHED,RT:bus.rt};
   DB=seed();SES=user;NOLOG=true;NOPERSIST=true;NOSCHED=true;bus.rt=false;
-  try{await fn();}finally{DB=sv.DB;SES=sv.SES;NOLOG=sv.NL;NOPERSIST=sv.NP;NOSCHED=sv.NS;bus.rt=sv.RT;}
+  try{Object.assign(DB.users.find(x=>x.id==='u1'),await newCred(TPW));await fn();}finally{DB=sv.DB;SES=sv.SES;NOLOG=sv.NL;NOPERSIST=sv.NP;NOSCHED=sv.NS;bus.rt=sv.RT;}
 }
 const ok_=(c,m)=>{if(!c)throw new Error(m||'La condición no se cumple.');};
 async function status(p,code){try{await p;}catch(e){if(e.status===code)return;throw new Error('esperaba '+code+' y fue '+(e.status||e.message));}throw new Error('esperaba el error '+code+' y no hubo error');}
@@ -1681,18 +1808,18 @@ const TESTS=[
   ['Archivos: CSV binario o no numérico se rechaza; uno válido se acepta',async()=>{const bad=validateCSV('a,b\n1,\u0000\n',{fileName:'x.csv',size:10,mime:'text/csv'},DEFAULTS),txt=validateCSV('a,b\nx,y\n'.repeat(12),{fileName:'x.csv',size:30,mime:'text/csv'},DEFAULTS),d=genData('xor',60,0.1,1),good=validateCSV('x1,x2,clase\n'+d.X.map((r,i)=>r.join(',')+','+d.y[i]).join('\n'),{fileName:'ok.csv',size:900,mime:'text/csv'},DEFAULTS);ok_(!bad.ok&&!txt.ok&&good.ok);}],
   ['Seguridad: un lector no puede iniciar entrenamientos (403)',async()=>sandbox('u3',async()=>{await status(svc.createJob('p1',JOBF()),403);})],
   ['Seguridad: acceso horizontal a un proyecto ajeno (403) y queda auditado',async()=>sandbox('u2',async()=>{await status(svc.getProject('p2'),403);ok_(DB.audit_events.some(e=>e.action==='acceso_denegado'));})],
-  ['Reglas: forma de salida incompatible con el dataset (422)',async()=>sandbox('u2',async()=>{const r=await svc.createArch('p1',{name:'Salida 5',family:'Feedforward',config:{input:[2],layers:[],out:5}});await status(svc.createJob('p1',JOBF({architecture_id:r.id})),422);})],
+  ['Reglas: forma de salida incompatible con el dataset (422)',async()=>sandbox('u2',async()=>{const r=await svc.createArch('p1',{name:'Salida 5',family:'Feedforward',config:{input:[2],layers:[{type:'dense',units:4,act:'relu'}],out:5}});await status(svc.createJob('p1',JOBF({architecture_id:r.id})),422);})],
   ['Límites: épocas por encima del máximo (422)',async()=>sandbox('u2',async()=>{await status(svc.createJob('p1',JOBF({epochs:99999})),422);})],
   ['Límites: la 7.ª solicitud por minuto se rechaza (429)',async()=>sandbox('u2',async()=>{DB.settings.maxActiveJobsPerProject=50;for(let i=0;i<6;i++)await svc.createJob('p1',JOBF());await status(svc.createJob('p1',JOBF()),429);})],
   ['Trazabilidad: un dataset usado por un trabajo no se elimina (409)',async()=>sandbox('u2',async()=>{await svc.createJob('p1',JOBF());await status(svc.deleteDataset('p1','d1'),409);})],
   ['Cancelación: se audita y el worker confirma el estado final',async()=>sandbox('u2',async()=>{const id=await svc.createJob('p1',JOBF());await svc.cancelJob(id);const j=DB.training_jobs.find(x=>x.id===id);ok_(j.cancel_requested&&DB.audit_events.some(e=>e.action==='entrenamiento_cancelacion_solicitada'),'no quedó solicitada o auditada');confirmQueuedCancels();ok_(j.status==='CANCELLED'&&j.state_reason.length>0,'el worker no confirmó el estado');})],
-  ['Modelos: borrador→aprobado es inválido; el flujo borrador→revisado→aprobado funciona',async()=>sandbox('u2',async()=>{DB.model_versions.push({id:'mv1',project_id:'p1',job_id:'j1',version:1,storage_key:'k',status:'borrador',checksum:'x',created_at:1,created_by:'u2',meta_json:{}});await status(svc.transitionVersion('mv1','aprobado'),409);await svc.transitionVersion('mv1','revisado');await svc.transitionVersion('mv1','aprobado');ok_(DB.model_versions[0].status==='aprobado');})],
+  ['Modelos: borrador→aprobado es inválido; el flujo borrador→revisado→aprobado funciona',async()=>sandbox('u2',async()=>{DB.training_jobs.push({id:'j1',project_id:'p1',status:'COMPLETED',notes:''});DB.model_versions.push({id:'mv1',project_id:'p1',job_id:'j1',version:1,storage_key:'k',status:'borrador',checksum:'x',created_at:1,created_by:'u2',meta_json:{}});await status(svc.transitionVersion('mv1','aprobado'),409);await status(svc.transitionVersion('mv1','revisado'),409);DB.training_jobs[0].notes='Conclusión registrada.';await svc.transitionVersion('mv1','revisado');await svc.transitionVersion('mv1','aprobado');ok_(DB.model_versions[0].status==='aprobado');})],
   ['Almacén: todas las tablas sobreviven a CSV ida y vuelta',async()=>sandbox('u1',async()=>{const canon=a=>JSON.stringify(a.map(o=>Object.keys(o).sort().reduce((r,k)=>(r[k]=o[k],r),{})));Object.keys(TABLES).filter(t=>t!=='settings'&&t!=='objects').forEach(t=>{ok_(canon(tableFromCSV(t,tableToCSV(t)))===canon(DB[t]),'falla '+t);});})],
   ['Importación: cargar los CSV exportados reproduce los datos',async()=>sandbox('u1',async()=>{const files=Object.keys(TABLES).map(t=>({name:t+'.csv',text:tableToCSV(t)}));DB.projects.length=0;const r=await svc.importCSV(files);ok_(DB.projects.length===2&&r.loaded.length===Object.keys(TABLES).length);})],
   ['Acceso: ingreso válido, contraseña incorrecta (401) y usuario inexistente (401)',async()=>sandbox(null,async()=>{
-    const u=await svc.login('joaquinoh20','animacion123');ok_(u.id==='u1'&&SES==='u1','no inició sesión');
-    SES=null;await status(svc.login('joaquinoh20','incorrecta1'),401);await status(svc.login('noexiste','animacion123'),401);
-    await status(svc.login('luis.ramos','animacion123'),401);ok_(SES===null,'no debía haber sesión');
+    const u=await svc.login('joaquinoh20',TPW);ok_(u.id==='u1'&&SES==='u1','no inició sesión');
+    SES=null;await status(svc.login('joaquinoh20','incorrecta1'),401);await status(svc.login('noexiste',TPW),401);
+    await status(svc.login('luis.ramos',TPW),401);ok_(SES===null,'no debía haber sesión');
     FAILS.joaquinoh20=null;delete FAILS.joaquinoh20;
   })],
   ['Acceso: 5 intentos fallidos bloquean 60 s (429) y se audita',async()=>sandbox(null,async()=>{
@@ -1701,8 +1828,8 @@ const TESTS=[
     ok_(DB.audit_events.filter(e=>e.action==='inicio_sesion_fallido').length>=5,'faltan eventos de auditoría');
   })],
   ['Credenciales: users.csv guarda hash con sal, nunca la contraseña en claro',async()=>sandbox('u1',async()=>{
-    const csv=tableToCSV('users');ok_(!csv.includes('animacion123'),'contraseña en claro');ok_(/[0-9a-f]{64}/.test(csv),'no hay hash');
-    await svc.changePassword('animacion123','NuevaClave99');await status(svc.changePassword('animacion123','OtraClave88'),401);
+    const csv=tableToCSV('users');ok_(!csv.includes(TPW),'contraseña en claro');ok_(/[0-9a-f]{64}/.test(csv),'no hay hash');
+    await svc.changePassword(TPW,'NuevaClave99');await status(svc.changePassword(TPW,'OtraClave88'),401);
     await status(svc.changePassword('NuevaClave99','corta'),422);SES=null;await svc.login('joaquinoh20','NuevaClave99');
     delete FAILS.joaquinoh20;
   })],
@@ -1724,6 +1851,322 @@ A.runTests=()=>guard(async()=>{
   U.tests=res;audit('pruebas_ejecutadas',null,{pasan:res.filter(r=>r.ok).length,total:res.length});persist();render();
 });
 
+
+/* ===== Ruta del proyecto: semi-cascada ===== */
+/* Cascada: cada fase se abre cuando se cumple lo que necesita de la anterior.
+   Semi-cascada: Datos y Arquitectura avanzan en paralelo, Modelo y Reporte también,
+   y siempre se puede volver atrás para iterar (la fase completada no se cierra). */
+const PHASES=[
+  {id:'proyecto',v:'proyectos',m:'M02',n:'Proyecto',lv:0,todo:'Crea o abre un proyecto de IA.'},
+  {id:'datos',v:'datasets',m:'M05',n:'Datos',lv:1,todo:'Sube un CSV o genera un dataset sintético.'},
+  {id:'arquitectura',v:'arquitecturas',m:'M04',n:'Arquitectura',lv:1,todo:'Diseña una red Feedforward de N capas y guárdala.'},
+  {id:'entrenamiento',v:'entrenamientos',m:'M06',n:'Entrenamiento',lv:2,todo:'Elige arquitectura y dataset e inicia el entrenamiento.'},
+  {id:'evaluacion',v:'evaluacion',m:'M07',n:'Evaluación',lv:3,todo:'Revisa curvas y matriz de confusión; escribe tus conclusiones.'},
+  {id:'modelo',v:'modelos',m:'M08',n:'Modelo',lv:4,todo:'Revisa y aprueba la versión del modelo.'},
+  {id:'reporte',v:'reportes',m:'M09',n:'Reporte',lv:4,todo:'Exporta la ficha del proyecto o el historial.'}
+];
+const EDGES=[['proyecto','datos'],['proyecto','arquitectura'],['datos','entrenamiento'],['arquitectura','entrenamiento'],['entrenamiento','evaluacion'],['evaluacion','modelo'],['evaluacion','reporte']];
+const STATE_LAB={done:'Completada',next:'Siguiente',ready:'Disponible',locked:'Bloqueada'};
+const LOCK_SVG='<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-1px"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+function pipelineOf(pid){
+  const ds=DB.datasets.filter(x=>x.project_id===pid),ar=DB.architectures.filter(x=>x.project_id===pid),ff=ar.filter(a=>a.family==='Feedforward');
+  const jobs=DB.training_jobs.filter(j=>j.project_id===pid),comp=jobs.filter(j=>j.status==='COMPLETED');
+  const ev=jobs.filter(j=>j.status==='COMPLETED'||(j.status==='CANCELLED'&&j.last_json&&j.last_json.epoch));
+  const act=jobs.filter(j=>j.status==='RUNNING'||j.status==='PREPARING'||j.status==='QUEUED').length;
+  const vs=DB.model_versions.filter(v=>v.project_id===pid);
+  const exp=DB.audit_events.some(e=>e.project_id===pid&&e.action==='exportacion');
+  const nd=(ok,t,v)=>({ok:!!ok,t,v});
+  const D={
+    proyecto:{met:true,done:true,info:'Proyecto activo',needs:[]},
+    datos:{met:true,done:ds.length>0,info:ds.length+' dataset(s)',needs:[]},
+    arquitectura:{met:true,done:ar.length>0,info:ar.length+' arquitectura(s)',needs:[]},
+    entrenamiento:{met:ds.length>0&&ff.length>0,done:comp.length>0,info:comp.length+' terminado(s)'+(act?' · '+act+' activo(s)':''),
+      needs:[nd(ds.length>0,'Al menos un dataset en el proyecto (M05 Datasets)','datasets'),nd(ff.length>0,'Al menos una arquitectura Feedforward (M04); RNN, CNN y GAN se diseñan pero no se entrenan en esta versión','arquitecturas')]},
+    evaluacion:{met:ev.length>0,done:comp.some(j=>String(j.notes||'').trim()),info:comp.filter(j=>String(j.notes||'').trim()).length+' con conclusiones',
+      needs:[nd(ev.length>0,'Un entrenamiento terminado, o cancelado con épocas ya ejecutadas (M06)','entrenamientos')]},
+    modelo:{met:vs.length>0,done:vs.some(v=>v.status==='aprobado'),info:vs.length+' versión(es) · '+vs.filter(v=>v.status==='aprobado').length+' aprobada(s)',
+      needs:[nd(vs.length>0,'Una versión de modelo: se crea sola cuando un entrenamiento termina (M06)','entrenamientos')]},
+    reporte:{met:ev.length>0,done:exp,info:exp?'Exportado':'Sin exportar',
+      needs:[nd(ev.length>0,'Un entrenamiento con resultados que reportar (M06)','entrenamientos')]}
+  };
+  const phases=PHASES.map(p=>Object.assign({},p,D[p.id]));
+  const open=phases.filter(p=>p.met&&!p.done).map(p=>p.lv),minL=open.length?Math.min(...open):-1;
+  phases.forEach(p=>{p.state=!p.met?'locked':p.done?'done':(p.lv===minL?'next':'ready');p.why=(p.needs.find(n=>!n.ok)||{t:''}).t;});
+  const body=phases.filter(p=>p.id!=='proyecto');
+  return{project_id:pid,phases,next:phases.filter(p=>p.state==='next').map(p=>p.id),progress:Math.round(body.filter(p=>p.done).length/body.length*100),active:act,
+    counts:{datasets:ds.length,architectures:ar.length,jobs:jobs.length,completed:comp.length,versions:vs.length}};
+}
+svc.getPipeline=def('GET','/api/v1/projects/{id}/pipeline',async pid=>{need(pid,'read');return pipelineOf(pid);});
+
+function pipeBarHTML(pl,cur,mini){
+  const items=pl.phases.map(p=>{
+    const gl=p.state==='done'?'✓':p.state==='locked'?LOCK_SVG:p.state==='next'?'→':'·';
+    return '<li style="--lv:'+p.lv+'" data-s="'+p.state+'"'+(p.v===cur?' class="cur"':'')+'><button type="button" data-act="nav" data-v="'+p.v+'" data-tilt aria-label="'+esc(p.n+': '+STATE_LAB[p.state])+'"'+(p.v===cur?' aria-current="step"':'')+'><span class="pc">'+p.m+'</span><b>'+esc(p.n)+'</b><small>'+gl+' '+STATE_LAB[p.state]+'</small></button></li>';
+  }).join('');
+  const nx=pl.phases.filter(p=>p.state==='next');
+  const cta=nx.length?'<div class="row" style="margin-top:6px"><span class="muted" style="font-size:13px">Siguiente'+(nx.length>1?'s pasos (en paralelo)':' paso')+':</span>'+nx.map(p=>'<button class="btn sm primary" data-act="nav" data-v="'+p.v+'">'+esc(p.n)+'</button>').join('')+'</div>'
+    :'<div class="row" style="margin-top:6px"><span class="muted" style="font-size:13px">Ruta completa.</span></div>';
+  if(mini){const n2=nx.filter(p=>p.v!==cur);return '<ol class="cascade mini" aria-label="Fases del proyecto">'+items+'</ol>'+(n2.length?'<div class="row" style="margin-top:-8px"><span class="muted" style="font-size:12px">Siguiente'+(n2.length>1?'s':'')+':</span>'+n2.map(p=>'<button class="btn sm" data-act="nav" data-v="'+p.v+'">'+esc(p.n)+' →</button>').join('')+'</div>':'');}
+  return '<ol class="cascade" aria-label="Fases del proyecto (semi-cascada)">'+items+'</ol>'+cta;
+}
+function lockedHTML(ph,pl){
+  return head(ph.n)
+  +'<section class="panel"><div class="ph"><h2>Ruta del proyecto</h2><span class="muted" style="font-size:12px">avance '+pl.progress+'%</span></div>'+pipeBarHTML(pl,ph.v)+'</section>'
+  +'<section class="panel"><div class="ph"><h2>Qué falta para abrir «'+esc(ph.n)+'»</h2></div>'
+  +(pl.active&&ph.id!=='entrenamiento'?'<div class="banner warn">Hay '+pl.active+' entrenamiento(s) en curso o en cola. Cuando terminen se abrirá esta fase.</div>':'')
+  +'<ul class="checks">'+ph.needs.map(n=>'<li class="'+(n.ok?'ok':'no')+'"><span class="ck" aria-hidden="true">'+(n.ok?'✓':'✗')+'</span><span>'+esc(n.t)+'</span>'+(n.ok?'<small class="muted">listo</small>':'<button class="btn sm" data-act="nav" data-v="'+n.v+'">Ir</button>')+'</li>').join('')+'</ul>'
+  +'</section>';
+}
+const GATE={datasets:'datos',arquitecturas:'arquitectura',entrenamientos:'entrenamiento',evaluacion:'evaluacion',modelos:'modelo',reportes:'reporte'};
+Object.keys(GATE).forEach(v=>{
+  const orig=V[v];
+  V[v]=async()=>{
+    if(!U.pid||!U.proj)return orig();
+    const pl=pipelineOf(U.pid),ph=pl.phases.find(x=>x.id===GATE[v]);
+    if(ph.state==='locked'){LIVE=null;return{h:lockedHTML(ph,pl)};}
+    const out=await orig();
+    if(U.view===v&&out&&out.h)out.h='<div class="pipemini">'+pipeBarHTML(pl,v,true)+'</div>'+out.h;
+    return out;
+  };
+});
+{
+  const origP=V.proyectos;
+  V.proyectos=async()=>{
+    const out=await origP();
+    if(U.open&&U.pid&&out&&out.h){const pl=pipelineOf(U.pid);out.h='<section class="panel"><div class="ph"><h2>Ruta del proyecto</h2><span class="muted" style="font-size:12px">avance '+pl.progress+'%</span></div>'+pipeBarHTML(pl,'proyectos')+'</section>'+out.h;}
+    return out;
+  };
+}
+function navPhases(pl){
+  Array.from(document.querySelectorAll('#nav button[data-ph]')).forEach(b=>{
+    const ph=pl&&pl.phases.find(p=>p.id===b.dataset.ph),st=b.querySelector('.st');
+    b.dataset.s=ph?ph.state:'';
+    if(st)st.innerHTML=!ph?'':ph.state==='done'?'✓':ph.state==='locked'?LOCK_SVG:ph.state==='next'?'→':'';
+    b.title=ph?ph.n+': '+({done:'completada',next:'siguiente paso recomendado',ready:'disponible',locked:'bloqueada · '+ph.why})[ph.state]:'';
+  });
+}
+function rutaPanelHTML(ps){
+  const rp=ps.find(p=>p.id===U.pid)||ps[0];
+  if(!rp)return '<section class="panel"><div class="ph"><h2>Ruta de trabajo</h2></div>'+empty('Aún no tienes proyectos','Crea un proyecto para abrir la ruta: Datos y Arquitectura → Entrenamiento → Evaluación → Modelo y Reporte.','<p><button class="btn primary" data-act="nav" data-v="proyectos">Ir a Proyectos</button></p>')+'</section>';
+  const pl=pipelineOf(rp.id);RUTA.pl=pl;
+  const want3d=FX.on&&!!window.THREE;
+  return '<section class="panel ruta"><div class="ph"><div><h2>Ruta de trabajo en cascada</h2><div class="muted" style="font-size:12px">Proyecto: <b>'+esc(rp.name)+'</b></div></div><div class="row"><span class="chip">Avance '+pl.progress+'%</span><button class="btn sm" data-act="fx" aria-pressed="'+FX.on+'">3D: '+(FX.on?'sí':'no')+'</button></div></div>'
+  +(want3d?'<div class="v3 casc" id="casc3d" style="aspect-ratio:auto;height:clamp(250px,34vw,340px)"></div>':'')
+  +pipeBarHTML(pl,'dashboard')+'</section>';
+}
+const RUTA={pl:null};
+function rutaInit(){const b=g('casc3d');if(!b){Casc3D.dispose();return;}if(RUTA.pl)Casc3D.show('casc3d',RUTA.pl);}
+
+/* ===== Efectos 3D de la interfaz ===== */
+const FX={on:true};
+try{const s=localStorage.getItem('neurolab.fx');FX.on=s===null?!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches):s==='1';}catch(e){}
+const REDUCED=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function isDarkBg(){try{const c=new window.THREE.Color(cssVar('--bg')||'#ffffff'),h={};c.getHSL(h);return h.l<0.5;}catch(e){return false;}}
+function themeCol(name,fb){try{return new window.THREE.Color(cssVar(name)||fb);}catch(e){return new window.THREE.Color(fb);}}
+
+/* Fondo: campo de neuronas en 3D detrás de toda la aplicación */
+const Bg3D={
+  inst:null,
+  start(){
+    if(this.inst||!FX.on||!window.THREE)return;
+    const T=window.THREE;let host=document.getElementById('bg3d');
+    if(!host){host=document.createElement('div');host.id='bg3d';host.setAttribute('aria-hidden','true');document.body.prepend(host);}
+    host.innerHTML='';const cv=document.createElement('canvas');host.appendChild(cv);
+    let renderer;try{renderer=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'low-power'});}catch(e){host.remove();return;}
+    const scene=new T.Scene(),cam=new T.PerspectiveCamera(55,1,0.1,100);cam.position.set(0,0,17);
+    const N=window.innerWidth<700?34:70,R=Math.random,pts=[];
+    for(let i=0;i<N;i++)pts.push(new T.Vector3((R()-.5)*34,(R()-.5)*18,(R()-.5)*16));
+    const grp=new T.Group();scene.add(grp);
+    const pg=new T.BufferGeometry().setFromPoints(pts),pm=new T.PointsMaterial({size:0.2,sizeAttenuation:true,transparent:true,opacity:0.8,depthWrite:false});
+    grp.add(new T.Points(pg,pm));
+    const lp=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(pts[i].distanceTo(pts[j])<6.2){lp.push(pts[i].x,pts[i].y,pts[i].z,pts[j].x,pts[j].y,pts[j].z);}
+    const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lp,3));
+    const lm=new T.LineBasicMaterial({transparent:true,opacity:0.2,depthWrite:false});grp.add(new T.LineSegments(lg,lm));
+    const I={recolor(){const c=themeCol('--accent','#1D5FCF'),dk=isDarkBg();pm.color.copy(c);lm.color.copy(c);lm.opacity=dk?0.3:0.18;pm.opacity=dk?0.9:0.7;},dispose(){alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',rs);window.removeEventListener('pointermove',pmv);renderer.dispose();pg.dispose();lg.dispose();pm.dispose();lm.dispose();host.remove();}};
+    I.recolor();
+    let alive=true,raf=0,px=0,py=0,last=0;
+    const rs=()=>{const w=window.innerWidth,h=window.innerHeight;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+    const pmv=e=>{px=(e.clientX/window.innerWidth-.5);py=(e.clientY/window.innerHeight-.5);};
+    window.addEventListener('resize',rs);window.addEventListener('pointermove',pmv,{passive:true});rs();
+    const red=REDUCED();
+    const loop=t=>{
+      if(!alive)return;raf=requestAnimationFrame(loop);
+      if(document.hidden||t-last<33)return;last=t;
+      if(!red){grp.rotation.y=t*0.00004+px*0.35;grp.rotation.x=py*0.18+Math.sin(t*0.00015)*0.06;}
+      renderer.render(scene,cam);
+    };
+    raf=requestAnimationFrame(loop);
+    this.inst=I;
+  },
+  stop(){if(this.inst){this.inst.dispose();this.inst=null;}},
+  recolor(){if(this.inst)this.inst.recolor();}
+};
+
+/* Escalera de la cascada en 3D (clic en un bloque = abrir la fase) */
+const Casc3D={
+  inst:null,
+  show(id,pl){
+    const box=g(id);if(!box)return;
+    if(!window.THREE||!FX.on){box.style.display='none';this.dispose();return;}
+    if(this.inst){if(this.inst.root.parentNode!==box)this.inst.adopt(box);}
+    else{this.inst=this.create(box);}
+    if(this.inst)this.inst.setState(pl);
+  },
+  dispose(){if(this.inst){this.inst.dispose();this.inst=null;}},
+  create(box){
+    const T=window.THREE;
+    const root=document.createElement('div');root.style.cssText='position:absolute;inset:0';
+    root.innerHTML='<canvas aria-label="Cascada de fases del proyecto en 3D: arrastra para girar, rueda para acercar, clic en un bloque para abrir la fase" role="img"></canvas><div class="hintb" aria-live="polite"></div><div class="tb"><button class="btn" data-k="rot">Giro: sí</button><button class="btn" data-k="reset">Restablecer</button></div>';
+    box.appendChild(root);
+    const cv=root.querySelector('canvas'),tip=root.querySelector('.hintb');let renderer;
+    try{renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){box.innerHTML='<div class="empty" style="border:0">Tu navegador no pudo iniciar WebGL; usa la ruta de abajo.</div>';return null;}
+    const scene=new T.Scene(),cam=new T.PerspectiveCamera(42,2,0.1,200);
+    scene.add(new T.AmbientLight(0xffffff,0.8));const dl=new T.DirectionalLight(0xffffff,0.9);dl.position.set(6,12,9);scene.add(dl);
+    const grp=new T.Group();scene.add(grp);
+    const POS={proyecto:[0,0,0],datos:[3,-1.5,-1.8],arquitectura:[3,-1.5,1.8],entrenamiento:[6,-3,0],evaluacion:[9,-4.5,0],modelo:[12,-6,-1.8],reporte:[12,-6,1.8]};
+    const st={th:Math.PI/2,ph:1.12,rad:21,tgt:new T.Vector3(6,-3,0),rot:!REDUCED(),t0:performance.now(),slabs:[],flows:[],sig:'',defRad:21};
+    let drag=null,moved=0,raf=0,alive=true,hover=null,lastPl=null;const ac=new AbortController(),sig={signal:ac.signal};
+    const ray=new T.Raycaster(),mv=new T.Vector2();
+    const clear=()=>{while(grp.children.length){const o=grp.children[0];grp.remove(o);o.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material){if(n.material.map)n.material.map.dispose();n.material.dispose();}});}st.slabs=[];st.flows=[];};
+    const label=(a,b,x,y,z)=>{const c=document.createElement('canvas');c.width=300;c.height=110;const x2=c.getContext('2d');
+      x2.fillStyle=cssVar('--fg')||'#222';x2.font='700 36px sans-serif';x2.textAlign='center';x2.fillText(a,150,46);
+      x2.fillStyle=cssVar('--muted')||'#666';x2.font='26px monospace';x2.fillText(b,150,88);
+      const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthTest:false}));sp.scale.set(3.6,1.32,1);sp.position.set(x,y,z);return sp;};
+    const COL={done:()=>themeCol('--ok','#11775A'),next:()=>themeCol('--accent','#1D5FCF'),ready:()=>new T.Color(0x6c8ab8),locked:()=>new T.Color(0x8a97a6)};
+    const build=pl=>{
+      clear();lastPl=pl;const byId={};pl.phases.forEach(p=>{byId[p.id]=p;});
+      pl.phases.forEach(p=>{
+        const pos=POS[p.id],col=COL[p.state](),lock=p.state==='locked';
+        const mat=new T.MeshStandardMaterial({color:col,transparent:true,opacity:lock?0.42:0.95,roughness:0.5,metalness:0.05,emissive:col,emissiveIntensity:p.state==='next'?0.35:0.08});
+        const mesh=new T.Mesh(new T.BoxGeometry(2.5,0.55,2.5),mat);mesh.position.set(pos[0],pos[1],pos[2]);mesh.userData={ph:p};grp.add(mesh);
+        const ed=new T.LineSegments(new T.EdgesGeometry(mesh.geometry),new T.LineBasicMaterial({color:col}));ed.position.copy(mesh.position);grp.add(ed);
+        const cap=new T.Mesh(new T.CylinderGeometry(0.5,0.5,p.state==='done'?0.9:0.35,20),new T.MeshStandardMaterial({color:col,transparent:true,opacity:lock?0.3:0.8,emissive:col,emissiveIntensity:0.2}));cap.position.set(pos[0],pos[1]+0.45+(p.state==='done'?0.2:0),pos[2]);grp.add(cap);
+        grp.add(label(p.n,p.m+' · '+STATE_LAB[p.state],pos[0],pos[1]+1.7,pos[2]));
+        st.slabs.push({mesh,mat,ph:p,base:pos[1],cap});
+      });
+      EDGES.forEach(([a,b])=>{
+        const A=POS[a],B=POS[b],live=byId[a].state==='done';
+        const c=new T.QuadraticBezierCurve3(new T.Vector3(A[0]+1.25,A[1]+0.3,A[2]),new T.Vector3((A[0]+B[0])/2+0.3,A[1]+0.9,(A[2]+B[2])/2),new T.Vector3(B[0]-1.25,B[1]+0.3,B[2]));
+        const lc=live?themeCol('--accent','#1D5FCF'):new T.Color(0x8a97a6);
+        grp.add(new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(24)),new T.LineBasicMaterial({color:lc,transparent:true,opacity:live?0.85:0.35})));
+        const n=live?5:0,sg=new T.SphereGeometry(0.1,10,8),sm=new T.MeshBasicMaterial({color:lc});
+        for(let k=0;k<n;k++){const s=new T.Mesh(sg,sm);grp.add(s);st.flows.push({s,c,o:k/n});}
+      });
+      const E=byId.evaluacion?POS.evaluacion:null;
+      if(E){
+        const c=new T.QuadraticBezierCurve3(new T.Vector3(E[0]-0.4,E[1]+0.3,E[2]+1.3),new T.Vector3(5.5,-0.6,5.2),new T.Vector3(POS.arquitectura[0]-0.4,POS.arquitectura[1]+0.3,POS.arquitectura[2]+1.3));
+        const g2=new T.BufferGeometry().setFromPoints(c.getPoints(30)),ln=new T.Line(g2,new T.LineDashedMaterial({color:themeCol('--warn','#8A5A00'),dashSize:0.3,gapSize:0.2}));ln.computeLineDistances();grp.add(ln);
+        grp.add(label('iterar','volver y mejorar',5.6,0.4,5.3));
+      }
+      st.sig=pl.phases.map(p=>p.state).join('|');
+    };
+    const I={root,box,
+      setState(pl){const s=pl.phases.map(p=>p.state).join('|');if(s!==st.sig||!st.slabs.length)build(pl);},
+      adopt(nb){nb.appendChild(root);I.box=nb;ro.disconnect();ro.observe(nb);resize();},
+      rebuild(){if(lastPl){st.sig='';build(lastPl);}},
+      dispose(){alive=false;cancelAnimationFrame(raf);ac.abort();try{ro.disconnect();}catch(e){}clear();renderer.dispose();root.remove();}
+    };
+    const resize=()=>{const b=I.box,w=b.clientWidth||600,h=b.clientHeight||260;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+    const ro=new ResizeObserver(resize);ro.observe(box);resize();
+    const pick=e=>{const r=cv.getBoundingClientRect();mv.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(st.slabs.map(s=>s.mesh),false)[0];return h?h.object.userData.ph:null;};
+    cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;cv.setPointerCapture(e.pointerId);},sig);
+    cv.addEventListener('pointermove',e=>{
+      if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);st.th-=dx*0.008;st.ph=clamp(st.ph-dy*0.008,0.35,1.5);drag={x:e.clientX,y:e.clientY};cv.style.cursor='grabbing';return;}
+      const h=pick(e);hover=h;cv.style.cursor=h?'pointer':'grab';tip.textContent=h?h.n+' · '+STATE_LAB[h.state]+(h.state==='locked'&&h.why?' — '+h.why:' — '+h.info):'';
+    },sig);
+    const up=e=>{const was=drag;drag=null;cv.style.cursor='grab';if(was&&moved<6){const h=pick(e);if(h){if(lastPl)U.pid=lastPl.project_id;go(h.v);}}};
+    cv.addEventListener('pointerup',up,sig);cv.addEventListener('pointercancel',()=>{drag=null;},sig);
+    cv.addEventListener('wheel',e=>{e.preventDefault();st.rad=clamp(st.rad*(e.deltaY>0?1.1:0.9),10,50);},{passive:false,signal:ac.signal});
+    root.querySelector('.tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='rot'){st.rot=!st.rot;b.textContent='Giro: '+(st.rot?'sí':'no');}else{st.th=Math.PI/2;st.ph=1.12;st.rad=st.defRad;}},sig);
+    if(REDUCED())root.querySelector('[data-k=rot]').textContent='Giro: no';
+    const loop=()=>{
+      if(!alive)return;if(!root.isConnected){I.dispose();if(Casc3D.inst===I)Casc3D.inst=null;return;}
+      const t=(performance.now()-st.t0)/1000,sway=st.rot&&!drag?Math.sin(t*0.35)*0.28:0,th=st.th+sway;
+      cam.position.set(st.tgt.x+st.rad*Math.sin(st.ph)*Math.cos(th),st.tgt.y+st.rad*Math.cos(st.ph),st.tgt.z+st.rad*Math.sin(st.ph)*Math.sin(th));cam.lookAt(st.tgt);
+      st.slabs.forEach(s=>{if(s.ph.state==='next'){const k=0.5+0.5*Math.sin(t*3);s.mat.emissiveIntensity=0.25+0.45*k;s.mesh.position.y=s.base+Math.sin(t*2)*0.06;s.cap.position.y=s.base+0.45+Math.sin(t*2)*0.06;}if(hover&&hover.id===s.ph.id)s.mat.emissiveIntensity=0.6;});
+      if(!REDUCED())st.flows.forEach(f=>{const u=(t*0.35+f.o)%1;f.s.position.copy(f.c.getPoint(u));});else st.flows.forEach(f=>f.s.position.copy(f.c.getPoint(f.o)));
+      renderer.render(scene,cam);raf=requestAnimationFrame(loop);
+    };
+    loop();return I;
+  }
+};
+new MutationObserver(()=>{Bg3D.recolor();if(Casc3D.inst)Casc3D.inst.rebuild();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function applyFx(){document.documentElement.classList.toggle('fx',FX.on);if(FX.on)Bg3D.start();else{Bg3D.stop();Casc3D.dispose();}}
+A.fx=()=>{FX.on=!FX.on;try{localStorage.setItem('neurolab.fx',FX.on?'1':'0');}catch(e){}applyFx();render();};
+/* Inclinación 3D de tarjetas y fases al pasar el puntero */
+let tiltEl=null;
+const tiltReset=el=>{if(el){el.style.removeProperty('--rx');el.style.removeProperty('--ry');}};
+document.addEventListener('pointermove',e=>{
+  if(!FX.on||e.pointerType==='touch'||REDUCED())return;
+  const el=e.target&&e.target.closest?e.target.closest('.card,[data-tilt]'):null;
+  if(tiltEl&&tiltEl!==el){tiltReset(tiltEl);tiltEl=null;}
+  if(!el)return;tiltEl=el;
+  const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/Math.max(1,r.width)-.5,y=(e.clientY-r.top)/Math.max(1,r.height)-.5;
+  el.style.setProperty('--rx',(-y*9).toFixed(2)+'deg');el.style.setProperty('--ry',(x*11).toFixed(2)+'deg');
+},{passive:true});
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget&&tiltEl){tiltReset(tiltEl);tiltEl=null;}});
+
+/* ===== Pruebas de la semi-cascada ===== */
+TESTS.push(
+  ['Cascada: con datos y arquitectura se abre Entrenamiento; Evaluación, Modelo y Reporte siguen bloqueados',async()=>sandbox('u2',async()=>{
+    const pl=pipelineOf('p1'),s=id=>pl.phases.find(p=>p.id===id).state;
+    ok_(s('datos')==='done'&&s('arquitectura')==='done','Datos y Arquitectura deberían estar completos');
+    ok_(s('entrenamiento')==='next','Entrenamiento debería ser el siguiente paso');
+    ok_(['evaluacion','modelo','reporte'].every(id=>s(id)==='locked'),'las fases posteriores deberían estar bloqueadas');
+    ok_(pl.progress===33,'avance esperado 33% y fue '+pl.progress);
+  })],
+  ['Cascada: un proyecto vacío solo recomienda Datos y Arquitectura en paralelo',async()=>sandbox('u2',async()=>{
+    const id=await svc.createProject({name:'Proyecto vacío',description:'',tags:'',doc:''});
+    const pl=pipelineOf(id),s=x=>pl.phases.find(p=>p.id===x).state;
+    ok_(s('datos')==='next'&&s('arquitectura')==='next','ambas deberían ser «siguiente»');
+    ok_(s('entrenamiento')==='locked','Entrenamiento debe estar bloqueado');
+    ok_(pl.phases.find(p=>p.id==='entrenamiento').why.includes('dataset'),'debe explicar qué falta');
+  })],
+  ['Cascada: las fases se abren y completan al avanzar (entrenamiento → evaluación → modelo)',async()=>sandbox('u2',async()=>{
+    DB.training_jobs.push({id:'jx',project_id:'p1',status:'COMPLETED',notes:'',last_json:{epoch:5}});
+    let pl=pipelineOf('p1'),s=x=>pl.phases.find(p=>p.id===x).state;
+    ok_(s('entrenamiento')==='done'&&s('evaluacion')==='next','la evaluación debería ser el siguiente paso');
+    ok_(s('reporte')==='ready','el reporte debería estar disponible');
+    DB.training_jobs[0].notes='Buen ajuste.';DB.model_versions.push({id:'mx',project_id:'p1',job_id:'jx',version:1,storage_key:'k',status:'aprobado',checksum:'x',created_at:1,created_by:'u2',meta_json:{}});
+    pl=pipelineOf('p1');ok_(s('evaluacion')==='done'&&s('modelo')==='done','evaluación y modelo deberían estar completos');
+  })],
+  ['Cascada: abrir una fase bloqueada muestra qué falta (no la pantalla del módulo)',async()=>sandbox('u2',async()=>{
+    const sv={pid:U.pid,proj:U.proj,view:U.view};
+    try{U.pid='p1';U.proj={role:'owner'};U.view='evaluacion';const out=await V.evaluacion();ok_(out.h.includes('Qué falta para abrir')&&out.h.includes('Evaluación'),'no mostró la pantalla de fase bloqueada');
+    }finally{U.pid=sv.pid;U.proj=sv.proj;U.view=sv.view;}
+  })],
+  ['Cascada: el servicio de ruta respeta los permisos (403 sin pertenecer al proyecto)',async()=>sandbox('u2',async()=>{
+    await status(svc.getPipeline('p2'),403);const pl=await svc.getPipeline('p1');ok_(pl.phases.length===7);
+  })]
+,
+  ['Estructura: siempre 1 Entrada + N capas ocultas (N ≥ 1) + 1 Salida, en todas las familias',async()=>sandbox('u2',async()=>{
+    for(const f of ['Feedforward','RNN','CNN','GAN']){
+      const v=validateArch(f,defaultCfg(f)),n=f==='GAN'?2:1;
+      ok_(v.ok,f+': la configuración por defecto debe ser válida');
+      ok_(v.rows.filter(r=>r.role==='entrada').length===n&&v.rows.filter(r=>r.role==='salida').length===n,f+': debe haber '+n+' entrada(s) y '+n+' salida(s)');
+      ok_(v.rows.filter(r=>r.role==='oculta').length>=n,f+': faltan capas ocultas');
+      ok_(v.rows.every(r=>r.w+r.b===r.params),f+': pesos + sesgos debe igualar los parámetros de cada capa');
+      ok_(v.rows.reduce((a,r)=>a+r.params,0)===v.params,f+': la suma por capa debe igualar el total');
+      ok_(new Set(v.rows.map(r=>r.ref)).size===v.rows.length,f+': referencias de capa repetidas');
+    }
+    const ff=validateArch('Feedforward',defaultCfg('Feedforward'));
+    ok_(ff.rows[0].role==='entrada'&&ff.rows[ff.rows.length-1].role==='salida','la entrada va primero y la salida al final');
+  })],
+  ['Estructura: sin capas ocultas la arquitectura se rechaza (422) y con una sola es válida',async()=>sandbox('u2',async()=>{
+    const bad={input:[2],layers:[],out:3};
+    ok_(!validateArch('Feedforward',bad).ok&&validateArch('Feedforward',bad).errors.some(e=>e.includes('capa oculta')),'debía exigir una capa oculta');
+    await status(svc.createArch('p1',{name:'Sin ocultas',family:'Feedforward',config:bad}),422);
+    ok_(validateArch('Feedforward',{input:[1],layers:[{type:'dense',units:4,act:'tanh'}],out:1}).ok,'1 entrada → 1 capa → 1 salida debe ser válido');
+  })],
+  ['Entrenamiento: una red de 1 variable de entrada y 1 neurona de salida con N capas es compatible con un dataset de 1 variable',async()=>sandbox('u2',async()=>{
+    const csv='x,clase\n'+Array.from({length:80},(_,i)=>(i/80).toFixed(3)+','+(i<40?'a':'b')).join('\n');
+    const ds=await svc.createDataset('p1',{name:'Umbral 1 variable',source:'csv',tr:70,va:15,text:csv,fileName:'umbral.csv',size:csv.length,mime:'text/csv'});
+    const ar=await svc.createArch('p1',{name:'1-8-4-1',family:'Feedforward',config:{input:[1],layers:[{type:'dense',units:8,act:'tanh'},{type:'dense',units:4,act:'tanh'}],out:1}});
+    NOSCHED=true;let j;try{j=await svc.createJob('p1',{architecture_id:ar.id,dataset_id:(ds.id||ds),optimizer:'adam',lr:0.01,epochs:5,batch:16,seed:1});}catch(e){throw new Error((e.details||[]).join(' | ')||e.message);}
+    ok_(!!j,'el trabajo debía quedar registrado');
+  })]
+);
 /* ===== Arranque ===== */
 let lt=0;const live=()=>{if(lt)return;lt=setTimeout(()=>{lt=0;if(LIVE&&SES)LIVE();},250);};
 function boot(){
@@ -1742,10 +2185,12 @@ function boot(){
   window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(SES&&MODS.some(m=>m[1]===v)&&v!==U.view){U.view=v;if(v==='proyectos')U.open=false;render();}});
   let rz=0,lw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(rz);rz=setTimeout(()=>{if(SES)render();},250);});
   new MutationObserver(()=>{if(SES)render();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(SES)render();});}catch(e){}
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{Bg3D.recolor();if(SES)render();});}catch(e){}
+  applyFx();
   render();schedule();
 }
 boot();
 })();
 </script>
+
 </body></html>

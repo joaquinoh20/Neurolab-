@@ -39,14 +39,41 @@ CARPETAS
                       project_members, datasets, architectures, training_jobs,
                       training_metrics, model_versions, audit_events,
                       settings, objects.
-- datasets_ejemplo/   Tres datasets de práctica (espiral 3 clases, anillos
-                      2 clases, sensores de planta con 4 variables).
+- datasets_ejemplo/   Cuatro datasets de práctica (espiral 3 clases, anillos
+                      2 clases, sensores de planta con 4 variables y
+                      umbral con 1 variable y 2 clases).
+- SUSTENTACION.md     Requisitos -> implementación, modelo de datos, cascada,
+                      seguridad, pruebas y límites.
 
 MÓDULOS
 M01 Inicio - M02 Proyectos - M03 Fundamentos - M04 Diseñador de arquitecturas
-(N capas, vista 3D) - M05 Datasets - M06 Entrenamientos (TensorFlow.js, en
+(1 Entrada + N capas ocultas + 1 Salida, detalle por capa, vista 3D) - M05 Datasets - M06 Entrenamientos (TensorFlow.js, en
 vivo) - M07 Evaluación - M08 Registro de modelos - M09 Reportes -
-M10 Administración y seguridad - Configuración (CSV, límites, cuenta).
+M10 Administración y seguridad (usuarios, auditoría, pruebas) -
+Configuración (CSV, límites y retención, cuenta).
+
+RUTA EN SEMI-CASCADA (lógica de los módulos)
+Cada proyecto avanza por fases y una fase se abre cuando se cumple lo que
+necesita de la anterior:
+  Proyecto -> Datos y Arquitectura (en paralelo) -> Entrenamiento ->
+  Evaluación -> Modelo y Reporte (en paralelo)
+- Entrenamiento exige un dataset y una arquitectura Feedforward.
+- Evaluación, Modelo y Reporte exigen un entrenamiento terminado.
+- Un modelo no puede pasar a "revisado" sin conclusiones escritas en Evaluación.
+- Una fase bloqueada explica qué falta y lleva al módulo que lo resuelve.
+- Es "semi" porque las fases completadas siempre se pueden reabrir para
+  iterar (volver a Arquitectura, reentrenar, etc.).
+El menú lateral muestra el estado de cada fase (✓ completa, → siguiente,
+candado = bloqueada) y el Inicio muestra la ruta como una escalera en 3D.
+
+INTERFAZ 3D
+- Fondo de neuronas en 3D, tarjetas que se inclinan con el puntero, botones
+  con relieve y transición en perspectiva entre módulos.
+- Escalera 3D de fases en Inicio: arrastra para girar, rueda para acercar y
+  haz clic en un bloque para abrir la fase.
+- Redes neuronales en 3D en el diseñador, el entrenamiento y la evaluación.
+- El botón "3D: sí/no" apaga los efectos (se apagan solos si tu sistema pide
+  reducir el movimiento).
 
 LIMITACIONES HONESTAS
 - Roles, auditoría y límites se aplican en el navegador (no hay servidor), así
