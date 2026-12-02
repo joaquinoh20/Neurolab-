@@ -6,10 +6,10 @@ Curso PIAD-427 «Machine Learning y Deep Learning» · Semana 11
 | Requisito del encargo | Decisión de diseño | Dónde se ve / se prueba |
 |---|---|---|
 | Red neuronal con **N capas** | La arquitectura es **1 capa de Entrada + N capas ocultas (N ≥ 1) + 1 capa de Salida**. N lo fija el usuario (tope configurable, 20 por defecto). | Diseñador (M04); pruebas «Estructura…» |
-| **1 entrada y 1 salida** | La Entrada y la Salida son capas fijas, únicas, que no se pueden borrar ni duplicar. Solo se editan sus propiedades (variables de entrada; neuronas y activación de salida). | Diseñador; `validateArch` |
+| **1 entrada y 1 salida** | La Entrada y la Salida son capas fijas, únicas, que no se pueden borrar ni duplicar. En el lienzo (3D y 2D) siempre se dibuja **1 nodo de Entrada y 1 nodo de Salida**; el número real de variables/neuronas se indica en la etiqueta. Solo se editan sus propiedades (variables de entrada; neuronas y activación de salida). | Diseñador; `validateArch` |
 | **Sin base de datos** | Cada entidad es una tabla CSV. Los datos viven en memoria/localStorage y se exportan/importan como CSV. No hay servidor ni SQL. | Configuración → Importar/Exportar; prueba «Almacén: ida y vuelta» |
 | **Sistema web** | Un solo `index.html` (JavaScript sin framework). TensorFlow.js 4.22.0 entrena; three.js r128 dibuja en 3D. | Despliegue en Vercel (`vercel.json`) |
-| **Redes en 3D** | Vista 3D (neuronas y bloques) con giro, zoom y color por pesos; vista 2D SVG de respaldo. Fases del proyecto como escalera 3D. | Diseñador, Entrenamientos, Evaluación, Inicio |
+| **Redes en 3D** | Animación de retropropagación (pulso de la Salida hacia la Entrada) en 2D y 3D. Vista 3D (neuronas y bloques) con giro, zoom y color por pesos; vista 2D SVG de respaldo. Fases del proyecto como escalera 3D. | Diseñador, Entrenamientos, Evaluación, Inicio |
 | **Login** `joaquinoh20` | Ingreso con usuario y contraseña. Solo se guarda un hash PBKDF2-SHA256 (100 000 iteraciones) con sal; la contraseña no aparece en ningún archivo. | Prueba «Credenciales…» |
 | **Importar CSV desde Configuración** | Sección Configuración con 4 pestañas: Importar CSV, Exportar CSV, Límites y Mi cuenta. | Pruebas «Importación…» |
 | **Cascada / semicascada** | Ver §4. | Pruebas «Cascada…» |
