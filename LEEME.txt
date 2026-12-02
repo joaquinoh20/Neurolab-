@@ -50,7 +50,7 @@ M01 Inicio - M02 Proyectos - M03 Fundamentos - M04 Diseñador de arquitecturas
 (1 Entrada + N capas ocultas + 1 Salida, detalle por capa, vista 3D) - M05 Datasets - M06 Entrenamientos (TensorFlow.js, en
 vivo) - M07 Evaluación - M08 Registro de modelos - M09 Reportes -
 M10 Administración y seguridad (usuarios, auditoría, pruebas) -
-Configuración (CSV, límites y retención, cuenta).
+Configuración (CSV, límites y retención, apariencia claro/oscuro, cuenta).
 
 RUTA EN SEMI-CASCADA (lógica de los módulos)
 Cada proyecto avanza por fases y una fase se abre cuando se cumple lo que

@@ -9,9 +9,9 @@ Curso PIAD-427 «Machine Learning y Deep Learning» · Semana 11
 | **1 entrada y 1 salida** | La Entrada y la Salida son capas fijas, únicas, que no se pueden borrar ni duplicar. En el lienzo (3D y 2D) siempre se dibuja **1 nodo de Entrada y 1 nodo de Salida**; el número real de variables/neuronas se indica en la etiqueta. Solo se editan sus propiedades (variables de entrada; neuronas y activación de salida). | Diseñador; `validateArch` |
 | **Sin base de datos** | Cada entidad es una tabla CSV. Los datos viven en memoria/localStorage y se exportan/importan como CSV. No hay servidor ni SQL. | Configuración → Importar/Exportar; prueba «Almacén: ida y vuelta» |
 | **Sistema web** | Un solo `index.html` (JavaScript sin framework). TensorFlow.js 4.22.0 entrena; three.js r128 dibuja en 3D. | Despliegue en Vercel (`vercel.json`) |
-| **Redes en 3D** | Animación de retropropagación (pulso de la Salida hacia la Entrada) en 2D y 3D. Vista 3D (neuronas y bloques) con giro, zoom y color por pesos; vista 2D SVG de respaldo. Fases del proyecto como escalera 3D. | Diseñador, Entrenamientos, Evaluación, Inicio |
+| **Redes en 3D** | Animación de retropropagación (pulso de la Entrada hacia la Salida) en 2D y 3D. Vista 3D (neuronas y bloques) con giro, zoom y color por pesos; vista 2D SVG de respaldo. Fases del proyecto como escalera 3D. | Diseñador, Entrenamientos, Evaluación, Inicio |
 | **Login** `joaquinoh20` | Ingreso con usuario y contraseña. Solo se guarda un hash PBKDF2-SHA256 (100 000 iteraciones) con sal; la contraseña no aparece en ningún archivo. | Prueba «Credenciales…» |
-| **Importar CSV desde Configuración** | Sección Configuración con 4 pestañas: Importar CSV, Exportar CSV, Límites y Mi cuenta. | Pruebas «Importación…» |
+| **Importar CSV desde Configuración** | Sección Configuración con 5 pestañas: Importar CSV, Exportar CSV, Límites, Apariencia (tema claro / oscuro / automático) y Mi cuenta. | Pruebas «Importación…» |
 | **Cascada / semicascada** | Ver §4. | Pruebas «Cascada…» |
 | **Detalle de capas fácil de ver** | Tabla de detalle por capa (rol, forma, parámetros, activación) con la capa seleccionada resaltada en la lista, en el lienzo 3D/2D y en la tabla. | Diseñador |
 | **Quitar «Sistema» de Administración** | Administración queda con Usuarios y roles, Auditoría y Pruebas. La retención pasó a Configuración → Límites. | Administración |
