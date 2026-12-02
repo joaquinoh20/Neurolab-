@@ -14,6 +14,7 @@ Curso PIAD-427 «Machine Learning y Deep Learning» · Semana 11
 | **Importar CSV desde Configuración** | Sección Configuración con 5 pestañas: Importar CSV, Exportar CSV, Límites, Apariencia (tema claro / oscuro / automático) y Mi cuenta. | Pruebas «Importación…» |
 | **Cascada / semicascada** | Ver §4. | Pruebas «Cascada…» |
 | **Detalle de capas fácil de ver** | Tabla de detalle por capa (rol, forma, parámetros, activación) con la capa seleccionada resaltada en la lista, en el lienzo 3D/2D y en la tabla. | Diseñador |
+| **Costo por capa** | Cada capa que se agrega aumenta el costo, visible al instante: parámetros, capas, operaciones por muestra y memoria de pesos, cada uno contra su límite configurado (barra verde/ámbar/roja), más una columna de parámetros acumulados por capa. Si se supera un límite se avisa y el entrenamiento lo rechaza (422); la cantidad de capas ocultas se limita en el propio diseñador. | Diseñador → Detalle de capas |
 | **Quitar «Sistema» de Administración** | Administración queda con Usuarios y roles, Auditoría y Pruebas. La retención pasó a Configuración → Límites. | Administración |
 | **Quitar las guías** | Se eliminaron subtítulos, textos de ayuda, ejemplos guiados y avisos de bienvenida. Se mantienen errores de validación, estados y el módulo conceptual M03 «Fundamentos neuronales». | Toda la interfaz |
 

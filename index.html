@@ -172,6 +172,11 @@ canvas{display:block;width:100%}
 .tag.out{color:var(--warn)}
 .lh{display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .kvrow{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+.costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.cost{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);display:flex;flex-direction:column;gap:4px;min-width:0}
+.cost span{font-size:12px;color:var(--muted)}.cost b{font-size:18px}.cost small{font-size:11px;color:var(--muted)}
+.cost .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.cost .bar i{display:block;height:100%;background:var(--ok,#2a9d6f);transition:width .35s}
+.cost.warn .bar i{background:var(--warn)}.cost.bad{border-color:var(--bad,#d64545)}.cost.bad .bar i{background:var(--bad,#d64545)}
 .struct{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-bottom:12px}
 .struct>div{border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--bg);display:flex;flex-direction:column;min-width:96px}
 .struct>div b{font:700 22px var(--f-head)}
@@ -1432,17 +1437,32 @@ function dvalHTML(v){
   return v.ok?'<div class="banner ok">Arquitectura válida · <b class="mono">'+v.params.toLocaleString('es-PE')+'</b> parámetros entrenables'+(FAMS[U.draft.family].train?'':' · solo diseño (no entrenable)')+'</div>':'<div class="banner bad">La arquitectura no es válida:<ul>'+v.errors.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></div>';
 }
 const LROLE={entrada:'Entrada',oculta:'Oculta',salida:'Salida'};
+function costHTML(v){
+  const s=S(),d=U.draft,rows=v.rows||[],tot=v.params||0;
+  const macs=rows.reduce((a,r)=>a+(r.w||0),0),nL=d.family==='GAN'?(d.cfg.generator||[]).length+(d.cfg.discriminator||[]).length+4:(d.cfg.layers||[]).length+2;
+  const kb=tot*4/1024,flops=macs*2,fm=n=>n>=1e6?(n/1e6).toFixed(2).replace('.',',')+' M':n>=1e3?(n/1e3).toFixed(1).replace('.',',')+' k':String(n);
+  const item=(t,val,sub,use,lim)=>{const p=lim?use/lim*100:0,st=p>100?'bad':p>80?'warn':'ok';return '<div class="cost '+st+'"><span>'+t+'</span><b class="mono">'+val+'</b><div class="bar"><i style="width:'+Math.min(100,p).toFixed(0)+'%"></i></div><small>'+sub+(p>100?' · excede el máximo':'')+'</small></div>';};
+  const over=tot>s.maxParams||nL-2>s.maxLayers;
+  return '<div class="costs" aria-label="Costo de la red">'
+   +item('Parámetros',tot.toLocaleString('es-PE'),'máx. '+s.maxParams.toLocaleString('es-PE'),tot,s.maxParams)
+   +item('Capas totales',nL,'máx. '+s.maxLayers+' ocultas',Math.max(0,nL-2),s.maxLayers)
+   +item('Operaciones por muestra',fm(flops),'≈ '+fm(macs)+' multiplicaciones-suma',macs,s.maxParams*4)
+   +item('Memoria de pesos',kb.toFixed(1).replace('.',',')+' KB','máx. '+s.memoryMB+' MB',kb/1024,s.memoryMB)
+   +'</div>'+(over?'<div class="banner bad" style="margin-bottom:10px">El costo supera un límite configurado: la red no podrá entrenarse hasta reducir capas o neuronas (o subir el límite en Configuración → Límites).</div>':'');
+}
 function detailHTML(v){
   const d=U.draft,rows=v.rows,sel=selRef(),tot=v.params||0,nf=n=>(n==null?'—':n.toLocaleString('es-PE'));
   const nH=d.family==='GAN'?(d.cfg.generator||[]).length+' + '+(d.cfg.discriminator||[]).length:(d.cfg.layers||[]).length;
   const struct='<div class="struct" aria-label="Estructura de la red"><div><b>1</b><span>Entrada</span></div><i aria-hidden="true">→</i><div><b>'+nH+'</b><span>Capas ocultas (N)</span></div><i aria-hidden="true">→</i><div><b>1</b><span>Salida</span></div><div class="tot"><b>'+tot.toLocaleString('es-PE')+'</b><span>Parámetros</span></div></div>';
   if(!rows.length)return struct;
-  const body=rows.map((r,i)=>{
+  const cost=costHTML(v);
+  let acc=0;
+  const body=rows.map((r,i)=>{acc+=r.params||0;
     const pc=tot&&r.params?(r.params/tot*100).toFixed(1).replace('.',',')+' %':'—';
-    return '<tr'+(r.ref===sel?' class="selected"':'')+'><td class="n mono">'+(i+1)+'</td><td>'+(r.ref?'<button class="lnk" data-act="selRow" data-ref="'+esc(r.ref)+'">'+esc(r.name)+'</button>':esc(r.name))+(r.group?'<div class="muted" style="font-size:11px">'+esc(r.group)+'</div>':'')+'</td><td><span class="role '+r.role+'">'+LROLE[r.role]+'</span></td><td class="n mono">'+nf(r.units)+'</td><td class="mono">'+esc(r.act||r.det||'—')+'</td><td class="mono">'+esc(r.ins)+'</td><td class="mono">'+esc(r.shape)+'</td><td class="n mono">'+nf(r.w)+'</td><td class="n mono">'+nf(r.b)+'</td><td class="n mono"><b>'+nf(r.params)+'</b></td><td class="n mono">'+pc+'</td></tr>';
+    return '<tr'+(r.ref===sel?' class="selected"':'')+'><td class="n mono">'+(i+1)+'</td><td>'+(r.ref?'<button class="lnk" data-act="selRow" data-ref="'+esc(r.ref)+'">'+esc(r.name)+'</button>':esc(r.name))+(r.group?'<div class="muted" style="font-size:11px">'+esc(r.group)+'</div>':'')+'</td><td><span class="role '+r.role+'">'+LROLE[r.role]+'</span></td><td class="n mono">'+nf(r.units)+'</td><td class="mono">'+esc(r.act||r.det||'—')+'</td><td class="mono">'+esc(r.ins)+'</td><td class="mono">'+esc(r.shape)+'</td><td class="n mono">'+nf(r.w)+'</td><td class="n mono">'+nf(r.b)+'</td><td class="n mono"><b>'+nf(r.params)+'</b></td><td class="n mono">'+pc+'</td><td class="n mono">'+nf(acc)+'</td></tr>';
   }).join('');
-  const foot='<tr class="tot"><td></td><td colspan="6"><b>Total</b></td><td class="n mono">'+nf(rows.reduce((a,r)=>a+(r.w||0),0))+'</td><td class="n mono">'+nf(rows.reduce((a,r)=>a+(r.b||0),0))+'</td><td class="n mono"><b>'+nf(tot)+'</b></td><td class="n mono">100 %</td></tr>';
-  return struct+tbl(['#Nº','Capa','Rol','#Neuronas','Activación','Entra','Sale','#Pesos','#Sesgos','#Parámetros','#%'],[body+foot],'detail');
+  const foot='<tr class="tot"><td></td><td colspan="6"><b>Total</b></td><td class="n mono">'+nf(rows.reduce((a,r)=>a+(r.w||0),0))+'</td><td class="n mono">'+nf(rows.reduce((a,r)=>a+(r.b||0),0))+'</td><td class="n mono"><b>'+nf(tot)+'</b></td><td class="n mono">100 %</td><td></td></tr>';
+  return struct+cost+tbl(['#Nº','Capa','Rol','#Neuronas','Activación','Entra','Sale','#Pesos','#Sesgos','#Parámetros','#%','#Acumulado'],[body+foot],'detail');
 }
 function refreshCanvas(){
   if(!g('dval'))return;
